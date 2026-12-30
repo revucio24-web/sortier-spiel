@@ -1,7 +1,7 @@
-/* Sortier-Spiel PWA Service Worker, Version 1.2.2
+/* Sortier-Spiel PWA Service Worker, Version 1.2.5
    Update-sicher: bei neuer Spiel-Version CACHE-Version erhöhen,
    alte Caches werden beim Aktivieren gelöscht. */
-const CACHE = "sortier-spiel-v1.2.4";
+const CACHE = "sortier-spiel-v1.2.5";
 const DATEIEN = [
   "./",
   "./index.html",
