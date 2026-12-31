@@ -4197,12 +4197,8 @@ html[data-theme="nacht"]{--sky-a:#0a1224;--sky-b:#101d38;--sky-c:#16294d;--sky-d
   .rb-badge{height:22px;font-size:11px;top:-7px}
 }
 </style>
-<!-- PWA: dezenter Install-Hinweis, nur wenn der Browser Installation anbietet -->
+<!-- PWA: Install-Knopf sofort auf Startseite. Browser erlaubt Installation nur nach Klick. -->
 <style>
-/* Qualitaets-Fix Beschriftungen: Untere Knopf-Texte (besonders Arabisch
-   mit zwei Woertern) duerfen umbrechen statt ineinander zu laufen.
-   Gilt fuer Sortier-Knopfleiste und die big-btn-Leisten der anderen
-   Spiele. Gleiche Spaltenbreite, kleinere Schrift auf schmalen Handys. */
 .round-bar{grid-template-columns:.78fr 1.38fr 1.02fr 1.12fr .7fr}
 .rb-item{min-width:0;padding:0 2px}
 .rb-item>span{white-space:normal;text-align:center;line-height:1.18;max-width:100%;overflow-wrap:break-word;transform:none!important}
@@ -4211,60 +4207,47 @@ html[data-theme="nacht"]{--sky-a:#0a1224;--sky-b:#101d38;--sky-c:#16294d;--sky-d
 .controls .btn{white-space:normal;text-align:center;line-height:1.18}
 @media (max-width:420px){.rb-item>span{font-size:11.5px;letter-spacing:-.03em}}
 @media (max-width:380px){.rb-item>span{font-size:11px}.big-btn{font-size:13.5px}}
-#pwa-install{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:none;align-items:center;gap:10px;background:#2a0a5e;color:#fff;border:2px solid #ffb300;border-radius:999px;padding:8px 8px 8px 16px;font:600 15px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:92vw}
-#pwa-install button{border:0;border-radius:999px;padding:9px 16px;font:700 15px system-ui,sans-serif;cursor:pointer}
+#pwa-install{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:none;align-items:center;gap:10px;background:#2a0a5e;color:#fff;border:2px solid #ffb300;border-radius:24px;padding:8px 8px 8px 16px;font:600 15px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:min(94vw,430px);box-sizing:border-box}
+#pwa-install button{border:0;border-radius:999px;padding:10px 16px;font:700 15px system-ui,sans-serif;cursor:pointer;min-height:44px}
 #pwa-install-yes{background:#ffb300;color:#2a0a5e}
 #pwa-install-no{background:transparent;color:#fff;padding:9px 10px}
+#pwa-install-help{flex-basis:100%;font-size:13px;line-height:1.35;font-weight:600;display:none}
+#pwa-install.expanded{flex-wrap:wrap;width:min(94vw,430px)}#pwa-install-text{flex:1}
+@media (max-width:380px){#pwa-install{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:8px;padding:7px 7px 7px 12px;gap:7px}#pwa-install-text{flex:1;min-width:0;line-height:1.25;font-size:12.5px}#pwa-install button{padding:8px 11px;font-size:13.5px;white-space:nowrap}[dir="rtl"] #pwa-install{padding:7px 12px 7px 7px}}
 </style>
 <div id="pwa-install" role="dialog" aria-label="App installieren">
 <span id="pwa-install-text">Als App installieren?</span>
 <button id="pwa-install-yes" type="button">Installieren</button>
 <button id="pwa-install-no" type="button" aria-label="Schließen">✕</button>
+<span id="pwa-install-help" role="status"></span>
 </div>
 <script>
 (function(){
-  if("serviceWorker" in navigator){
-    window.addEventListener("load",function(){
-      navigator.serviceWorker.register("sw.js").catch(function(){});
-    });
-  }
-  var deferred=null, box=document.getElementById("pwa-install");
-  var texts={de:["Als App installieren?","Installieren"],en:["Install as app?","Install"],ar:["تثبيت كتطبيق؟","تثبيت"]};
-  /* Wegklicken 30 Tage merken, damit das Banner nicht bei jedem
-     Neuladen wiederkommt. Nur auf der Startseite zeigen, damit es
-     im Spiel keine unteren Knoepfe verdeckt. */
-  var KEY="sortier-pwa-install-dismissed", DAYS=30;
-  function dismissed(){
-    try{var t=+localStorage.getItem(KEY)||0;return t&&Date.now()-t<DAYS*864e5;}catch(e){return false;}
-  }
-  function remember(){try{localStorage.setItem(KEY,String(Date.now()));}catch(e){}}
-  function onStart(){
-    var v=document.getElementById("view-start");
-    return !!(v&&v.classList.contains("active"));
-  }
+  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+  var deferred=null,box=document.getElementById("pwa-install"),help=document.getElementById("pwa-install-help");
+  var texts={
+   de:["Als App installieren?","Installieren","Dein Browser bietet den direkten Knopf gerade nicht an. Android Chrome: Menü öffnen und „App installieren“ wählen. iPhone Safari: Teilen antippen, dann „Zum Home-Bildschirm“."],
+   en:["Install as app?","Install","Your browser is not offering the direct button right now. Android Chrome: open the menu and choose “Install app”. iPhone Safari: tap Share, then “Add to Home Screen”."],
+   ar:["تثبيت كتطبيق؟","تثبيت","المتصفح لا يعرض زر التثبيت المباشر الآن. أندرويد كروم: افتح القائمة واختر «تثبيت التطبيق». آيفون سفاري: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية»."]};
+  function standalone(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;}
+  function dismissed(){try{return sessionStorage.getItem("sortier-pwa-install-dismissed")==="1";}catch(e){return false;}}
+  function onStart(){var v=document.getElementById("view-start");var l=document.getElementById("view-lang");return !!((v&&v.classList.contains("active"))||(l&&l.classList.contains("active")));}
+  function lang(){return texts[document.documentElement.lang]?document.documentElement.lang:"de";}
   function refresh(){
-    box.style.display=(deferred&&!dismissed()&&onStart())?"flex":"none";
+    var t=texts[lang()];document.getElementById("pwa-install-text").textContent=t[0];document.getElementById("pwa-install-yes").textContent=t[1];help.textContent=t[2];box.dir=lang()==="ar"?"rtl":"ltr";
+    box.style.display=(!standalone()&&!dismissed()&&onStart())?"flex":"none";
   }
   var obs=new MutationObserver(refresh);
-  document.querySelectorAll(".view").forEach(function(v){
-    obs.observe(v,{attributes:true,attributeFilter:["class"]});
-  });
-  window.addEventListener("beforeinstallprompt",function(e){
-    e.preventDefault(); deferred=e;
-    var t=texts[document.documentElement.lang]||texts.de;
-    document.getElementById("pwa-install-text").textContent=t[0];
-    document.getElementById("pwa-install-yes").textContent=t[1];
-    if(document.documentElement.lang==="ar")box.dir="rtl";
-    refresh();
-  });
+  document.querySelectorAll(".view").forEach(function(v){obs.observe(v,{attributes:true,attributeFilter:["class"]});});
+  obs.observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;help.style.display="none";box.classList.remove("expanded");refresh();});
   document.getElementById("pwa-install-yes").addEventListener("click",function(){
-    box.style.display="none"; remember();
-    if(deferred){deferred.prompt(); deferred.userChoice.then(function(){deferred=null;});}
+    if(deferred){var p=deferred;deferred=null;p.prompt();p.userChoice.then(function(c){if(c&&c.outcome==="accepted"){box.style.display="none";}else{refresh();}}).catch(refresh);}
+    else{help.style.display="block";box.classList.add("expanded");}
   });
-  document.getElementById("pwa-install-no").addEventListener("click",function(){
-    box.style.display="none"; deferred=null; remember();
-  });
-  window.addEventListener("appinstalled",function(){box.style.display="none"; deferred=null;});
+  document.getElementById("pwa-install-no").addEventListener("click",function(){try{sessionStorage.setItem("sortier-pwa-install-dismissed","1");}catch(e){}box.style.display="none";});
+  window.addEventListener("appinstalled",function(){deferred=null;box.style.display="none";});
+  refresh();setTimeout(refresh,400);setTimeout(refresh,1500);
 })();
 </script>
 </body>
