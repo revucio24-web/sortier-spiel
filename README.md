@@ -1,11 +1,11 @@
-# Sortier-Spiel PWA 1.3
+# Sortier-Spiel PWA 1.4
 
 Installierbare Web-App, live GitHub Pages.
 
 ## Dateien
-- index.html – Spiel (Version 1.3, Schwierigkeit ab Level 13 geglättet, Welten Strand/Winter/Nacht)
+- index.html – Spiel (Version 1.4, neue Level-Arten, Block/Pfeile/Memory verbessert)
 - manifest.webmanifest – Name, Icons, standalone
-- sw.js – Service Worker, Offline-Cache, Version sortier-spiel-v1.2.5
+- sw.js – Service Worker, Offline-Cache, Version sortier-spiel-v1.2.9
 - icons/ – 192 und 512, maskable und any
 
 ## Hosting (kostenlos, noch nicht hochgeladen)

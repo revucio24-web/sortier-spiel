@@ -205,12 +205,13 @@ h1,h2,h3{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;letter-spacin
 .tube-cap{font-size:12px;color:var(--ink2);font-weight:700}
 /* ---------- Arrow puzzle ---------- */
 .arrow-board{
-  display:grid;gap:5px;background:var(--card2);border:1.5px solid var(--line);
-  border-radius:12px;padding:9px;max-width:480px;margin:0 auto;user-select:none;
+  display:grid;gap:3px;background:var(--card2);border:1.5px solid var(--line);
+  border-radius:12px;padding:6px;max-width:480px;margin:0 auto;user-select:none;
+  width:min(100%,480px,calc(100dvh - 252px));
 }
 .acell{aspect-ratio:1;border-radius:8px;background:var(--cell);border:1px solid var(--cell-line);display:flex;align-items:center;justify-content:center;position:relative}
 .arrow-btn{
-  width:88%;height:88%;border-radius:8px;border:1px solid rgba(0,0,0,.16);
+  width:100%;height:100%;min-width:36px;min-height:36px;border-radius:8px;border:1px solid rgba(0,0,0,.16);
   font-size:clamp(17px,5.4vw,27px);font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;
   min-height:0;padding:0;transition:transform .3s ease,opacity .3s ease;
 }
@@ -374,9 +375,11 @@ footer{margin-top:26px;color:var(--ink2);font-size:13px;text-align:center;line-h
 [data-theme="winter"]{--bg:#eef4fb;--bg2:#dde9f6;--card:#ffffff;--card2:#eef4fb;--ink:#1d324a;--ink2:#56708c;--line:#c4d6ea;--teal:#2f7fb8;--teal-d:#1f6394;--amber:#e8a13a;--coral:#d94f4f;--blue:#2f7fb8;--pink:#d97ba6;--lime:#4da36a;--violet:#6a6fc0;--cell:#e2ecf7;--cell-line:#bfd2e8;--shadow:0 12px 30px rgba(30,70,120,.16)}
 @media (prefers-color-scheme: dark){[data-theme="winter"]{--bg:#16263a;--bg2:#0f1c2c;--card:#20344c;--card2:#27405c;--ink:#f2f8ff;--ink2:#b3cbe4;--line:#3a5878;--teal:#6db8e8;--teal-d:#a3d4f5;--cell:#27405c;--cell-line:#40648a}}
 /* ---------- Memory ---------- */
-.mem-board{display:grid;gap:7px;max-width:520px;margin:0 auto;user-select:none}
+/* Board width also follows the available height (cols/rows ratio), so
+   the whole board plus buttons stay visible on 390px and short screens. */
+.mem-board{display:grid;gap:7px;max-width:520px;margin:0 auto;user-select:none;width:min(100%,480px);height:min(52dvh,calc(100dvh - 252px),calc(min(100vw - 28px,480px) * var(--mem-rows,3) / var(--mem-cols,4) * 1.35))}
 .mem-card{
-  aspect-ratio:1;border:1.5px solid var(--teal-d);border-radius:10px;background:var(--teal);
+  min-height:44px;border:1.5px solid var(--teal-d);border-radius:10px;background:var(--teal);
   min-height:0;padding:0;position:relative;display:flex;align-items:center;justify-content:center;
   transition:transform .18s ease,background .2s ease;
 }
@@ -408,6 +411,20 @@ footer{margin-top:26px;color:var(--ink2);font-size:13px;text-align:center;line-h
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
 }
+/* ---------- Other games improvement round ---------- */
+.mini-game{min-height:96px;gap:2px}
+.mini-game .mg-ic{font-size:31px}
+.mini-game .mg-name{font-size:16px}
+.mini-game .mg-sub{font-size:12px;font-weight:800;color:var(--ink2);line-height:1.25}
+.mini-game .mg-done{font-size:12px;font-weight:900;color:var(--teal);min-height:15px}
+.block-tools{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.block-tools .btn{min-height:44px;font-weight:800}
+.block-tools .btn.rescue{outline:3px solid var(--amber);animation:hintpulse .55s ease 3}
+.piece.selected{transform:translateY(-4px) scale(1.05)}
+.mem-card.matched{animation:pop .35s ease}
+.arrow-btn.blocker{box-shadow:0 0 0 4px var(--amber);transform:scale(1.12)}
+.start-weekly{font-size:13px;color:var(--ink2);font-weight:800}
+@media (max-width:380px){.mini-game{min-height:88px}.mini-game .mg-name{font-size:14px}}
 /* ---------- Language / RTL ---------- */
 /* Game boards are spatial: cell order, piece shapes and the pointer math
    behind drag & drop are defined left-to-right, so the boards themselves
@@ -597,6 +614,15 @@ html[data-theme="winter"] .scene-art{background:radial-gradient(circle at 84% 11
 .time-row{text-align:center;min-height:0}
 .time-row .pill{margin-top:8px;background:rgba(90,50,10,.58);border:2px solid rgba(255,255,255,.55);color:#fff}
 .time-row .pill b{color:#ffe9a3}
+.time-row .kind-pill{margin-inline-start:6px}
+#sort-kind-seg{flex-wrap:wrap;border:none;gap:6px;overflow:visible}
+#sort-kind-seg button{flex:1 1 30%;border:1.5px solid var(--line);border-radius:11px;padding:8px 4px;font-weight:800;background:var(--card);color:var(--ink)}
+#sort-kind-seg button.on{background:#f2a007;color:#fff;border-color:#b97a00}
+.tube.locked{filter:grayscale(.55);opacity:.75}
+.tube.locked::after{content:"🔒";position:absolute;inset:auto 0 38% 0;font-size:30px;z-index:4;pointer-events:none}
+.tube.bonus-tube{border-color:#ffb703;box-shadow:0 0 0 3px rgba(255,183,3,.75),0 12px 18px rgba(90,50,10,.28)}
+.tube.bonus-tube::after{content:"★ +300";position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#f2a007;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap;z-index:4;pointer-events:none}
+.ball.hidden-ball{background:#5b6470!important;color:#fff!important;font-size:22px!important;font-weight:900;display:flex;align-items:center;justify-content:center}
 #view-sort .msg{color:var(--scene-ink);font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 #view-sort .msg.good{color:#0d7a54}
 #view-sort .msg.bad{color:#c22e1f}
@@ -922,10 +948,11 @@ body:has(.sheet.open) .combo-pop{
         <span class="lc-go" aria-hidden="true">›</span>
       </button>
       <button class="play-big" id="btn-continue"><span class="pb-tri" aria-hidden="true">▶</span><span data-i18n="playBig">Spielen</span></button>
+      <div class="start-weekly" id="start-weekly-main" style="margin-top:12px"></div>
       <div class="mini-games">
-        <button class="mini-game" data-goto="block"><span class="mg-ic" aria-hidden="true">🧩</span><span class="mg-name" data-i18n="partBlock">Block</span></button>
-        <button class="mini-game" data-goto="arrow"><span class="mg-ic" aria-hidden="true">➤</span><span class="mg-name" data-i18n="partArrow">Pfeile</span></button>
-        <button class="mini-game" data-goto="memory"><span class="mg-ic" aria-hidden="true">🃏</span><span class="mg-name" data-i18n="partMem">Memory</span></button>
+        <button class="mini-game" data-goto="block"><span class="mg-ic" aria-hidden="true">🧩</span><span class="mg-name" data-i18n="partBlock">Block</span><span class="mg-sub" id="mg-sub-block"></span><span class="mg-done" id="mg-done-block"></span></button>
+        <button class="mini-game" data-goto="arrow"><span class="mg-ic" aria-hidden="true">➤</span><span class="mg-name" data-i18n="partArrow">Pfeile</span><span class="mg-sub" id="mg-sub-arrow"></span><span class="mg-done" id="mg-done-arrow"></span></button>
+        <button class="mini-game" data-goto="memory"><span class="mg-ic" aria-hidden="true">🃏</span><span class="mg-name" data-i18n="partMem">Memory</span><span class="mg-sub" id="mg-sub-memory"></span><span class="mg-done" id="mg-done-memory"></span></button>
       </div>
       <button class="start-more" data-sheet="start-sheet" aria-haspopup="dialog"><span data-i18n="moreBtn">Mehr</span></button>
       <div class="sheet" id="start-sheet" role="dialog" aria-label="Mehr">
@@ -934,6 +961,7 @@ body:has(.sheet.open) .combo-pop{
         <span class="sd-txt">
           <strong><span data-i18n="dailyTitle">⭐ Tages-Challenge · </span><span id="start-daily-date"></span></strong>
           <span class="sd-status" id="start-daily-status"></span>
+          <span class="start-weekly" id="start-weekly-status"></span>
         </span>
         <span class="sd-go" aria-hidden="true">▸</span>
       </button>
@@ -1175,6 +1203,10 @@ body:has(.sheet.open) .combo-pop{
     <div class="play-area">
       <div class="block-board" id="block-board" aria-label="Spielfeld 8 mal 8"></div>
       <div class="tray" id="block-tray"></div>
+      <div class="block-tools">
+        <button class="btn" id="block-rotate" data-i18n="blockRotate">↻ Drehen</button>
+        <button class="btn" id="block-hold" data-i18n="blockHold">✋ Halten</button>
+      </div>
     </div>
     <p class="msg" id="block-msg" role="status"></p>
     <div class="bottom-bar">
@@ -1206,7 +1238,7 @@ body:has(.sheet.open) .combo-pop{
       <div class="level-banner"><span class="lb-star" aria-hidden="true">★</span><span data-i18n="levelLabel">Level</span><b id="sort-level">1</b><span class="lb-star" aria-hidden="true">★</span></div>
       <span class="pill coins-pill points-pill"><span data-i18n="chipPoints">Punkte</span><b id="sort-score">0</b></span>
     </div>
-    <div class="time-row"><span class="pill time-pill" id="sort-time-pill" hidden>⏱&nbsp;<b id="sort-time">∞</b></span></div>
+    <div class="time-row"><span class="pill time-pill" id="sort-time-pill" hidden>⏱&nbsp;<b id="sort-time">∞</b></span><span class="pill kind-pill" id="sort-kind-pill" hidden><b id="sort-kind-txt"></b></span></div>
     <div class="play-area">
       <div class="tubes" id="sort-tubes"></div>
     </div>
@@ -1232,6 +1264,15 @@ body:has(.sheet.open) .combo-pop{
           <button data-smode="normal" class="on" data-i18n="segNormal">Normal</button>
           <button data-smode="time" data-i18n="segTime">⏱ Gegen die Uhr</button>
         </span></div>
+      <div class="seg-row"><span data-i18n="kindLabel">Level-Art:</span><span class="seg" id="sort-kind-seg">
+          <button data-kind="normal" class="on" data-i18n="kindNormal">Normal</button>
+          <button data-kind="time" data-i18n="kindTime">⏱ Zeit</button>
+          <button data-kind="moves" data-i18n="kindMoves">🎯 Zug-Limit</button>
+          <button data-kind="hidden" data-i18n="kindHidden">? Verdeckt</button>
+          <button data-kind="locked" data-i18n="kindLocked">🔒 Schlüssel</button>
+          <button data-kind="bonus" data-i18n="kindBonus">★ Bonus-Röhre</button>
+        </span></div>
+      <p class="next-note" id="sort-kind-note"></p>
       <p class="next-note" id="sort-next"></p>
       <div class="controls sheet-controls">
         <button class="btn" id="sort-new">Neues Rätsel</button>
@@ -1365,7 +1406,7 @@ var I18N={de:{
   arrowSub:"Pfeil tippen: fliegt raus bei freiem Weg. Blockiert = Leben weg.",
   memSub:"Zwei gleiche Früchte = Paar. Ab Level 2 Countdown: schneller = Zeit-Bonus.",
   diffLabel:"Schwierigkeit:",segEasy:"Leicht",segMed:"Mittel",segHard:"Schwer",segExpert:"Experte",
-  modeSegLabel:"Modus:",segNormal:"Normal",segTime:"⏱ Gegen die Uhr",
+  modeSegLabel:"Modus:",segNormal:"Normal",segTime:"⏱ Gegen die Uhr",kindLabel:"Level-Art:",kindNormal:"Normal",kindTime:"⏱ Zeit",kindMoves:"🎯 Zug-Limit",kindHidden:"? Verdeckt",kindLocked:"🔒 Schlüssel",kindBonus:"★ Bonus-Röhre",kindRuleTime:"⏱ Zeit-Level: Uhr startet nach dem ersten Zug. Vor Ablauf lösen, Restzeit = Bonus.",kindRuleMoves:"🎯 Zug-Limit: höchstens {0} Züge (Ziel {1}).",kindRuleHidden:"? Verdeckt: nur der oberste Ball ist sichtbar.",kindRuleLocked:"🔒 Schlüssel: Extra-Röhre öffnet nach der 1. fertigen Röhre.",kindRuleBonus:"★ Bonus-Röhre: Farbe in der Gold-Röhre fertig machen = +300.",kindLockedMsg:"🔒 Noch zu – erst 1 Röhre fertig machen.",kindUnlockMsg:"🔓 Schlüssel! Die Extra-Röhre ist offen.",kindBonusMsg:"★ Bonus-Röhre geschafft: +300 Punkte!",kindMovesOverT:"Zug-Limit erreicht 🎯",kindMovesOverX:"{0} Züge sind um – gleiches Rätsel nochmal?",kindMovesMsg:"Zug-Limit erreicht – Runde vorbei.",kindPillMoves:"🎯 {0}/{1} Züge",kindPillHidden:"? Nur oben sichtbar",kindPillLocked:"🔒 1 Röhre = Schlüssel",kindPillBonus:"★ Gold-Röhre +300",
   freePlay:"Frei spielen",dailyBtn:"⭐ Tages-Challenge",shareBtn:"Per WhatsApp teilen",
   newPuzzle:"Neues Rätsel",samePuzzle:"↻ Gleiches Rätsel neu",
   undoLabel:"Rückgängig",hintLabel:"Tipp",restartLabel:"Neustart",
@@ -1398,7 +1439,7 @@ var I18N={de:{
   livesWord:function(n){return "Leben";},
   visitPrefix:"Besuchs-Serie",visitClaimed:"Tages-Bonus heute schon erhalten ✓",visitPending:"Tages-Bonus gibt es ab Tag 2 deiner Serie",
   bonusToast:"🎁 Tages-Bonus: Tag {0} deiner Serie – +{1} Punkte!",
-  dailyToday:"Heute geschafft: {0}/4",dailyPtsAbbr:"P.",dailyTotal:"Gesamt",dailyStreakTxt:"Challenge-Serie",dailyStreakNote:"(nur bei 4/4 geschafft)",
+  dailyToday:"Heute geschafft: {0}/4",weeklyTxt:"Wochenziel: {0}/12 Tagesrätsel · +300 Punkte",weeklyDoneTxt:"Wochenziel geschafft ✓ +300 Punkte",weeklyRewardToast:"Wochenziel geschafft! +300 Punkte",dailyDoneMark:"⭐ Heute geschafft",blockRotate:"↻ Drehen",blockHold:"✋ Halten",blockHoldFull:"✋ Halten: {0} Felder",blockRescueMsg:"Kein Zug – Rettung: Drehen oder Halten versuchen!",blockRescuedMsg:"Gerettet – weiter geht es!",blockRotatedMsg:"Block gedreht.",blockHeldMsg:"Block gehalten. Tippe Halten zum Tauschen.",blockSwappedMsg:"Block getauscht.",arrowWarnMsg:"Weg blockiert – erster Fehler frei, kein Leben weg.",memPreviewMsg:"Merke dir die Karten … {0}",dailyPtsAbbr:"P.",dailyTotal:"Gesamt",dailyStreakTxt:"Challenge-Serie",dailyStreakNote:"(nur bei 4/4 geschafft)",
   partBlock:"Block",partSort:"Sortieren",partArrow:"Pfeile",partMem:"Memory",
   bestPrefix:"Bestleistung: ",ptsFmt:"{0} Punkte",
   dailyActiveToast:"Tages-Challenge aktiv – heute für alle gleich.",
@@ -1508,7 +1549,7 @@ I18N.en={
   arrowSub:"Tap an arrow: it flies out with a clear path. Blocked = a life lost.",
   memSub:"Two matching fruits = a pair. From level 2 a countdown: faster = time bonus.",
   diffLabel:"Difficulty:",segEasy:"Easy",segMed:"Medium",segHard:"Hard",segExpert:"Expert",
-  modeSegLabel:"Mode:",segNormal:"Normal",segTime:"⏱ Against the clock",
+  modeSegLabel:"Mode:",segNormal:"Normal",segTime:"⏱ Against the clock",kindLabel:"Level type:",kindNormal:"Normal",kindTime:"⏱ Time",kindMoves:"🎯 Move limit",kindHidden:"? Hidden",kindLocked:"🔒 Key",kindBonus:"★ Bonus tube",kindRuleTime:"⏱ Time level: the clock starts after your first move. Solve before time runs out, leftover = bonus.",kindRuleMoves:"🎯 Move limit: at most {0} moves (target {1}).",kindRuleHidden:"? Hidden: only the top ball is visible.",kindRuleLocked:"🔒 Key: the extra tube opens after the 1st finished tube.",kindRuleBonus:"★ Bonus tube: finish a colour in the gold tube = +300.",kindLockedMsg:"🔒 Still locked – finish 1 tube first.",kindUnlockMsg:"🔓 Key! The extra tube is open.",kindBonusMsg:"★ Bonus tube done: +300 points!",kindMovesOverT:"Move limit reached 🎯",kindMovesOverX:"{0} moves used – try the same puzzle again?",kindMovesMsg:"Move limit reached – round over.",kindPillMoves:"🎯 {0}/{1} moves",kindPillHidden:"? Top ball only",kindPillLocked:"🔒 1 tube = key",kindPillBonus:"★ Gold tube +300",
   freePlay:"Free play",dailyBtn:"⭐ Daily Challenge",shareBtn:"Share via WhatsApp",
   newPuzzle:"New puzzle",samePuzzle:"↻ Restart same puzzle",
   undoLabel:"Undo",hintLabel:"Hint",restartLabel:"Restart",
@@ -1541,7 +1582,7 @@ I18N.en={
   livesWord:function(n){return n===1?"life":"lives";},
   visitPrefix:"Visit streak",visitClaimed:"Daily bonus already claimed today ✓",visitPending:"The daily bonus starts on day 2 of your streak",
   bonusToast:"🎁 Daily bonus: day {0} of your streak – +{1} points!",
-  dailyToday:"Done today: {0}/4",dailyPtsAbbr:"pts",dailyTotal:"Total",dailyStreakTxt:"Challenge streak",dailyStreakNote:"(only when all 4 are done)",
+  dailyToday:"Done today: {0}/4",weeklyTxt:"Weekly goal: {0}/12 daily puzzles · +300 points",weeklyDoneTxt:"Weekly goal done ✓ +300 points",weeklyRewardToast:"Weekly goal done! +300 points",dailyDoneMark:"⭐ Done today",blockRotate:"↻ Rotate",blockHold:"✋ Hold",blockHoldFull:"✋ Hold: {0} cells",blockRescueMsg:"No move – rescue: try rotate or hold!",blockRescuedMsg:"Rescued – keep going!",blockRotatedMsg:"Block rotated.",blockHeldMsg:"Block held. Tap Hold to swap.",blockSwappedMsg:"Block swapped.",arrowWarnMsg:"Path blocked – first mistake is free, no life lost.",memPreviewMsg:"Memorise the cards … {0}",dailyPtsAbbr:"pts",dailyTotal:"Total",dailyStreakTxt:"Challenge streak",dailyStreakNote:"(only when all 4 are done)",
   partBlock:"Block",partSort:"Sorting",partArrow:"Arrows",partMem:"Memory",
   bestPrefix:"Best: ",ptsFmt:"{0} points",
   dailyActiveToast:"Daily challenge active – the same for everyone today.",
@@ -1651,7 +1692,7 @@ I18N.ar={
   arrowSub:"انقر سهمًا: يطير للخارج إذا كان الطريق حرًا. إذا كان مسدودًا تخسر روحًا.",
   memSub:"فاكهتان متطابقتان = زوج. من المستوى 2 عدّاد تنازلي: الأسرع = مكافأة وقت.",
   diffLabel:"الصعوبة:",segEasy:"سهل",segMed:"متوسط",segHard:"صعب",segExpert:"خبير",
-  modeSegLabel:"الوضع:",segNormal:"عادي",segTime:"⏱ ضد الساعة",
+  modeSegLabel:"الوضع:",segNormal:"عادي",segTime:"⏱ ضد الساعة",kindLabel:"نوع المستوى:",kindNormal:"عادي",kindTime:"⏱ وقت",kindMoves:"🎯 حد الحركات",kindHidden:"? مخفي",kindLocked:"🔒 مفتاح",kindBonus:"★ أنبوب المكافأة",kindRuleTime:"⏱ مستوى الوقت: تبدأ الساعة بعد أول حركة. حل قبل انتهاء الوقت، المتبقي = مكافأة.",kindRuleMoves:"🎯 حد الحركات: {0} حركة كحد أقصى (الهدف {1}).",kindRuleHidden:"? مخفي: الكرة العلوية فقط ظاهرة.",kindRuleLocked:"🔒 مفتاح: الأنبوب الإضافي يفتح بعد أول أنبوب مكتمل.",kindRuleBonus:"★ أنبوب المكافأة: أكمل لونًا في الأنبوب الذهبي = +300.",kindLockedMsg:"🔒 ما زال مغلقًا – أكمل أنبوبًا واحدًا أولًا.",kindUnlockMsg:"🔓 مفتاح! الأنبوب الإضافي مفتوح.",kindBonusMsg:"★ أنبوب المكافأة تم: +300 نقطة!",kindMovesOverT:"تم بلوغ حد الحركات 🎯",kindMovesOverX:"انتهت {0} حركة – تحاول نفس اللغز مجددًا؟",kindMovesMsg:"تم بلوغ حد الحركات – انتهت الجولة.",kindPillMoves:"🎯 {0}/{1} حركة",kindPillHidden:"? العلوية فقط",kindPillLocked:"🔒 أنبوب واحد = مفتاح",kindPillBonus:"★ الذهبي +300",
   freePlay:"اللعب الحر",dailyBtn:"⭐ تحدي اليوم",shareBtn:"المشاركة عبر واتساب",
   newPuzzle:"لغز جديد",samePuzzle:"↻ إعادة نفس اللغز",
   undoLabel:"التراجع",hintLabel:"تلميح",restartLabel:"إعادة البدء",
@@ -1684,7 +1725,7 @@ I18N.ar={
   livesWord:function(n){return n===1?"روح":(n===2?"روحان":"أرواح");},
   visitPrefix:"سلسلة الزيارات",visitClaimed:"تم استلام مكافأة اليوم ✓",visitPending:"المكافأة اليومية تبدأ من اليوم الثاني في سلسلتك",
   bonusToast:"🎁 مكافأة يومية: اليوم {0} من سلسلتك – +{1} نقطة!",
-  dailyToday:"أنجزت اليوم: {0}/4",dailyPtsAbbr:function(n){n=+n||0;return n===2?"نقطتان":(((n>=3&&n<=10)||n===0)?"نقاط":"نقطة");},dailyTotal:"المجموع",dailyStreakTxt:"سلسلة التحدي",dailyStreakNote:"(فقط عند إكمال 4/4)",
+  dailyToday:"أنجزت اليوم: {0}/4",weeklyTxt:"هدف الأسبوع: {0}/12 لغزًا يوميًا · +300 نقطة",weeklyDoneTxt:"أنجزت هدف الأسبوع ✓ +300 نقطة",weeklyRewardToast:"أنجزت هدف الأسبوع! +300 نقطة",dailyDoneMark:"⭐ أُنجز اليوم",blockRotate:"↻ تدوير",blockHold:"✋ إمساك",blockHoldFull:"✋ إمساك: {0} خلايا",blockRescueMsg:"لا حركة – إنقاذ: جرّب التدوير أو الإمساك!",blockRescuedMsg:"تم الإنقاذ – تابع!",blockRotatedMsg:"تم تدوير القطعة.",blockHeldMsg:"تم إمساك القطعة. اضغط إمساك للتبديل.",blockSwappedMsg:"تم تبديل القطعة.",arrowWarnMsg:"الطريق مسدود – الخطأ الأول مجاني، لا حياة تُفقد.",memPreviewMsg:"احفظ البطاقات … {0}",dailyPtsAbbr:function(n){n=+n||0;return n===2?"نقطتان":(((n>=3&&n<=10)||n===0)?"نقاط":"نقطة");},dailyTotal:"المجموع",dailyStreakTxt:"سلسلة التحدي",dailyStreakNote:"(فقط عند إكمال 4/4)",
   partBlock:"المكعبات",partSort:"الفرز",partArrow:"الأسهم",partMem:"الذاكرة",
   bestPrefix:"الأفضل: ",ptsFmt:function(n){var v=parseInt(String(n).replace(/[^0-9]/g,""),10)||0;var w=v===2?"نقطتان":(((v>=3&&v<=10)||v===0)?"نقاط":"نقطة");return n+" "+w;},
   dailyActiveToast:"تحدي اليوم نشط – اليوم نفس الألغاز للجميع.",
@@ -2057,6 +2098,13 @@ if(_stored&&_stored.dailyDate===todayStr()&&_stored.dailyDone){
 }
 var streak={count:0,lastDate:""};
 if(_stored&&_stored.streak){streak.count=+_stored.streak.count||0;streak.lastDate=_stored.streak.lastDate||"";}
+/* Weekly goal (offline, local only): 12 daily puzzles in one calendar
+   week (Mon-Sun), max 4 per day, +300 collection points once. */
+var weekly={week:"",count:0,credited:{},rewarded:false};
+if(_stored&&_stored.weekly&&typeof _stored.weekly==="object"){weekly.week=_stored.weekly.week||"";weekly.count=+_stored.weekly.count||0;weekly.credited=_stored.weekly.credited||{};weekly.rewarded=!!_stored.weekly.rewarded;}
+function weekKeyStr(){var d=new Date();var day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function ensureWeekly(){var wk=weekKeyStr();if(weekly.week!==wk){weekly={week:wk,count:0,credited:{},rewarded:false};}return weekly;}
+ensureWeekly();
 /* Daily-visit streak (Tages-Belohnung), lifetime stats for the 10
    achievements, and the set of unlocked achievement ids – all under the
    same store key as everything else. */
@@ -2132,7 +2180,7 @@ function anyInProgress(){
 function yesterdayStr(){var d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 var _saveWarned=false;
 function persistProgress(){
-  try{localStorage.setItem(STORE_KEY,JSON.stringify({bests:bests,dailyDate:todayStr(),dailyDone:dailyDone,dailyScores:dailyScores,streak:streak,visitStreak:visitStreak,visitBonusDate:visitBonusDate,stats:stats,ach:achUnlocked,soundOn:soundOn,sortLevel:savedSortLevel,sortDiff:savedSortDiff,arrowLevel:savedArrowLevel,memLevel:savedMemLevel,collectionPts:collectionPts,theme:theme,lang:lang,lastGame:lastGame,games:collectGameStates(),completedIds:completedIds}));}
+  try{localStorage.setItem(STORE_KEY,JSON.stringify({bests:bests,dailyDate:todayStr(),dailyDone:dailyDone,dailyScores:dailyScores,streak:streak,weekly:weekly,visitStreak:visitStreak,visitBonusDate:visitBonusDate,stats:stats,ach:achUnlocked,soundOn:soundOn,sortLevel:savedSortLevel,sortDiff:savedSortDiff,arrowLevel:savedArrowLevel,memLevel:savedMemLevel,collectionPts:collectionPts,theme:theme,lang:lang,lastGame:lastGame,games:collectGameStates(),completedIds:completedIds}));}
   catch(e){
     /* Never swallow a storage failure silently: warn once per session,
        otherwise the player only finds out when all progress is gone. */
@@ -2343,6 +2391,19 @@ function updateSortGoal(){
   el.textContent=(g?tx("sortGoalTxt",g[0],g[1]):tx("sortGoalDone"))+" · "+tx("dailyGoalTxt",done,streak.count||visitStreak.count||0);
 }
 function updateDailyStatus(){
+  ensureWeekly();
+  ["block","sort","arrow","memory"].forEach(function(g){
+    var key=todayStr()+"|"+g;
+    if(dailyDone[g]&&!weekly.credited[key]){weekly.credited[key]=1;weekly.count=Math.min(28,weekly.count+1);}
+  });
+  if(weekly.count>=12&&!weekly.rewarded){weekly.rewarded=true;persistProgress();addCollection(300);toast(tx("weeklyRewardToast"));}
+  var wtxt=weekly.rewarded?tx("weeklyDoneTxt"):tx("weeklyTxt",Math.min(12,weekly.count));
+  var wel=$("start-weekly-status");if(wel)wel.textContent=wtxt;
+  var wel2=$("start-weekly-main");if(wel2)wel2.textContent="🎯 "+wtxt;
+  var mgB=$("mg-sub-block");if(mgB)mgB.textContent=tx("levelLabel")+" "+((typeof BlockGame!=="undefined"&&BlockGame.serialize)?BlockGame.serialize().level:1);
+  var mgA=$("mg-sub-arrow");if(mgA)mgA.textContent=tx("levelLabel")+" "+savedArrowLevel;
+  var mgM=$("mg-sub-memory");if(mgM)mgM.textContent=tx("levelLabel")+" "+savedMemLevel;
+  ["block","arrow","memory"].forEach(function(g){var d=$("mg-done-"+g);if(d)d.textContent=dailyDone[g]?tx("dailyDoneMark"):"";});
   var el=$("daily-status");if(!el)return;
   /* The challenge streak only counts days with the FULL challenge done
      (all 4 games) – finishing a single game must not raise it. */
@@ -2397,6 +2458,7 @@ function showView(name){
   /* A game restored in a finished state (won or game over) re-offers its
      end dialog here instead of presenting a dead, already-solved board. */
   var _endG={block:window.BlockGame,sort:window.SortGame,arrow:window.ArrowGame,memory:window.MemoryGame}[name];
+  if(name==="memory"&&window.MemoryGame&&MemoryGame.enterPreview)MemoryGame.enterPreview();
   if(_endG&&_endG.showEndIfPending)_endG.showEndIfPending();
   window.scrollTo(0,0);updateHomeBests();updateDailyStatus();updateStartScreen();
 }
@@ -2504,6 +2566,7 @@ function startNewGame(){
   dailyDone={block:false,sort:false,arrow:false,memory:false};
   dailyScores={block:0,sort:0,arrow:0,memory:0};
   streak={count:0,lastDate:""};
+  weekly={week:weekKeyStr(),count:0,credited:{},rewarded:false};
   visitStreak={count:1,lastDate:todayStr()};visitBonusDate="";
   stats={wins:0,winsBlock:0,winsSort:0,winsArrow:0,winsMemory:0,threeStars:0,perfect:0,maxCombo:0,levelsDate:"",levelsToday:0};
   achUnlocked={};
@@ -2598,7 +2661,7 @@ var BlockGame=(function(){
   ];
   var board,tray,score,combo,lines,level,rng,daily,history,hintsFree,selected,over,movesPlaced,bestAtStart=0,winCounted=false;
   var usedHint=false,usedUndo=false;
-  var trayLog=[],trayPos=0,runId="",roundGen=0,creditedLevels={},endPending=false;
+  var trayLog=[],trayPos=0,runId="",roundGen=0,creditedLevels={},endPending=false,holdPiece=null,rescueUsed=false,rescuePending=false,clearing=false;
   var boardEl=$("block-board"),trayEl=$("block-tray");
 
   function newRng(){return daily?mulberry32(dailySeed("block")):Math.random;}
@@ -2630,16 +2693,45 @@ var BlockGame=(function(){
   /* Trays are dealt from a per-run log so "Neustart" can replay the exact
      same run from the start (same meaning as in the other three games),
      while a fresh reset deals a genuinely new run. */
+  function pieceFits(p){
+    for(var r=0;r<8;r++)for(var c=0;c<8;c++)if(canPlace(p,r,c))return true;
+    return false;
+  }
+  function rotatedCells(cells){
+    var rot=cells.map(function(cl){return [cl[1],-cl[0]];});
+    var minR=Math.min.apply(null,rot.map(function(cl){return cl[0];}));
+    var minC=Math.min.apply(null,rot.map(function(cl){return cl[1];}));
+    return rot.map(function(cl){return [cl[0]-minR,cl[1]-minC];});
+  }
+  function rescuePossible(){
+    for(var i=0;i<tray.length;i++){
+      if(tray[i].used)continue;
+      var cells=tray[i].cells;
+      for(var k=0;k<3;k++){cells=rotatedCells(cells);if(pieceFits({cells:cells}))return true;}
+    }
+    if(holdPiece&&pieceFits(holdPiece))return true;
+    return false;
+  }
   function dealTray(){
     if(trayPos<trayLog.length){var t=JSON.parse(JSON.stringify(trayLog[trayPos]));trayPos++;return t;}
     var nt=[randPiece(),randPiece(),randPiece()];
+    /* Fair deal: a fresh tray always contains at least one piece that
+       fits the current board (rotations allowed), so death never comes
+       from an impossible deal. If none fits, the last slot becomes the
+       smallest fitting shape (a single cell fits any free cell). */
+    if(board&&board.some(function(v){return v===-1;})&&!nt.some(function(pc){return pieceFits(pc)||pieceFits({cells:rotatedCells(pc.cells)});})){
+      var sorted=SHAPES.slice().sort(function(a,b){return a.cells.length-b.cells.length;});
+      for(var si=0;si<sorted.length;si++){
+        if(pieceFits({cells:sorted[si].cells})){nt[2]={cells:sorted[si].cells,color:Math.floor(rng()*Math.min(COLORS.length,3+level)),used:false};break;}
+      }
+    }
     trayLog.push(JSON.parse(JSON.stringify(nt)));trayPos++;
     return nt;
   }
   function reset(isDaily){
     daily=!!isDaily;rng=newRng();
     board=new Array(64).fill(-1);score=0;combo=0;lines=0;level=1;selected=-1;history=[];hintsFree=3;over=false;winCounted=false;movesPlaced=0;bestAtStart=bests.block;creditedLevels={};endPending=false;usedHint=false;usedUndo=false;
-    trayLog=[];trayPos=0;roundGen++;
+    trayLog=[];trayPos=0;roundGen++;holdPiece=null;rescueUsed=false;rescuePending=false;clearing=false;
     runId="b"+Date.now().toString(36)+Math.floor(Math.random()*1679616).toString(36);
     tray=dealTray();
     pulseIn(boardEl);
@@ -2647,7 +2739,7 @@ var BlockGame=(function(){
     setMsg("",""); render();
   }
   function setMsg(t,cls){var m=$("block-msg");m.textContent=t;m.className="msg "+(cls||"");}
-  function snapshot(){history.push({board:board.slice(),tray:JSON.parse(JSON.stringify(tray)),score:score,combo:combo,lines:lines,level:level,moves:movesPlaced,hintsFree:hintsFree,trayPos:trayPos});if(history.length>60)history.shift();}
+  function snapshot(){history.push({board:board.slice(),tray:JSON.parse(JSON.stringify(tray)),score:score,combo:combo,lines:lines,level:level,moves:movesPlaced,hintsFree:hintsFree,trayPos:trayPos,holdPiece:holdPiece?JSON.parse(JSON.stringify(holdPiece)):null,rescueUsed:rescueUsed});if(history.length>60)history.shift();}
   function canPlace(p,r,c){
     for(var i=0;i<p.cells.length;i++){
       var rr=r+p.cells[i][0],cc=c+p.cells[i][1];
@@ -2660,7 +2752,7 @@ var BlockGame=(function(){
     return false;
   }
   function place(idx,r,c){
-    if(over)return;
+    if(over||clearing)return;
     var p=tray[idx];if(!p||p.used||!canPlace(p,r,c)){sndBad();return;}
     var oldLevel=level;
     snapshot();
@@ -2675,24 +2767,29 @@ var BlockGame=(function(){
       if(rf)rows.push(k);if(cf)cols.push(k);
     }
     var cleared=rows.length+cols.length;
+    var clearSet=null;
     if(cleared>0){
       combo++;
       if(combo>stats.maxCombo){stats.maxCombo=combo;checkAch();}
-      var clearSet={};
+      clearSet={};
       rows.forEach(function(rr){for(var j=0;j<8;j++)clearSet[rr*8+j]=1;});
       cols.forEach(function(cc){for(var j=0;j<8;j++)clearSet[j*8+cc]=1;});
       var nCells=Object.keys(clearSet).length;
       var bonus=nCells*10*cleared*combo;
       gained+=bonus;lines+=cleared;
-      render(clearSet);
-      (function(cs,g){setTimeout(function(){if(g!==roundGen)return;Object.keys(cs).forEach(function(x){board[+x]=-1;});afterMove();},reducedMotion?30:330);})(clearSet,roundGen);
+    }else combo=0;
+    /* Punkte/Level VOR afterMove buchen: sonst zeigt der End-Dialog
+       den alten Stand, die Kopfzeile danach den neuen. */
+    score+=gained;
+    level=1+Math.floor(score/400);
+    if(cleared>0){
+      clearing=true;render(clearSet);
+      (function(cs,g){setTimeout(function(){if(g!==roundGen)return;Object.keys(cs).forEach(function(x){board[+x]=-1;});clearing=false;afterMove();},reducedMotion?30:330);})(clearSet,roundGen);
       setMsg(tx("blockLinesMsg",cleared,tx("linesWord",cleared),combo,gained),"good");
       sndGood();
     }else{
-      combo=0;sndPlace();afterMove();
+      sndPlace();afterMove();
     }
-    score+=gained;
-    level=1+Math.floor(score/400);
     render();
     if(cleared>0){
       floatPts("+"+gained,boardEl);
@@ -2711,14 +2808,22 @@ var BlockGame=(function(){
   /* Game-over dialog – also re-offered after a reload that restored a
      finished run, so the player never lands on a dead board. */
   function showEndOverlay(){
+    render(); /* Kopfzeile und Dialog zeigen denselben Punktestand */
     var isRec=score>bestAtStart;
     showOverlay(isRec?tx("blockRecordT"):tx("blockNoRoomT"),tx("blockOverTxt",score.toLocaleString(loc()),lines,movesPlaced,level)+(isRec?tx("blockBestSuffix"):""),tx("blockNewGame"),function(){reset(daily);},tx("ovClose"));
   }
   function afterMove(){
     if(tray.every(function(p){return p.used;}))tray=dealTray();
     render();
+    if(!anyMove()&&!rescueUsed&&rescuePossible()){
+      /* Fair death: once per run the player may rescue the round by
+         rotating a piece or swapping with the held piece instead of
+         losing immediately to a shape that only fits turned. */
+      rescueUsed=true;rescuePending=true;
+      setMsg(tx("blockRescueMsg"),"bad");sndBad();render();return;
+    }
     if(!anyMove()){
-      over=true;
+      over=true;rescuePending=false;
       /* Count the finished run once, through the same noteWin path as
          the other games: the perfect-round flag needs usedHint/usedUndo,
          which are tracked for every hint given and every undo made.
@@ -2778,8 +2883,12 @@ var BlockGame=(function(){
       }
       trayEl.appendChild(slot);
     });
-    $("block-undo").disabled=!history.length||over;
+    $("block-undo").disabled=!history.length||over||clearing;
+    $("block-hint").disabled=over||clearing;
     $("block-hint").innerHTML="💡"+(hintsFree>0?'<span class="cost">'+tx("hintFreeTxt",hintsFree)+'</span>':'<span class="cost">'+tx("hintCostTxt")+'</span>');
+    var rotBtn=$("block-rotate"),holdBtn=$("block-hold");
+    if(rotBtn){rotBtn.disabled=over||clearing;rotBtn.classList.toggle("rescue",rescuePending);}
+    if(holdBtn){holdBtn.disabled=over||clearing;holdBtn.classList.toggle("rescue",rescuePending);holdBtn.textContent=holdPiece?tx("blockHoldFull",holdPiece.cells.length):tx("blockHold");}
     persistProgress();
   }
   function preview(idx,r,c){
@@ -2794,6 +2903,7 @@ var BlockGame=(function(){
   }
   function attachDrag(g,p,idx){
     g.addEventListener("pointerdown",function(e){
+      if(clearing||over)return;
       e.preventDefault();
       var startX=e.clientX,startY=e.clientY,moved=false,ghost=null;
       var rect=g.getBoundingClientRect();
@@ -2830,7 +2940,7 @@ var BlockGame=(function(){
     });
   }
   boardEl.addEventListener("click",function(e){
-    if(selected<0)return;
+    if(clearing||over||selected<0)return;
     var cell=e.target.closest(".bcell");if(!cell)return;
     var i=+cell.dataset.i,r=Math.floor(i/8),c=i%8;
     var p=tray[selected];if(!p)return;
@@ -2853,7 +2963,7 @@ var BlockGame=(function(){
     setMsg(tx("noFreeHints"),"bad");sndBad();return false;
   }
   function hint(){
-    if(over)return;
+    if(over||clearing)return;
     /* prefer a placement that clears a line, else the first that fits */
     var bestFit=null;
     for(var i=0;i<tray.length;i++){
@@ -2885,12 +2995,47 @@ var BlockGame=(function(){
     });
     setTimeout(function(){for(var i=0;i<cells.length;i++)cells[i].classList.remove("hintcell");},2200);
   }
+  function activeIdx(){
+    if(selected>=0&&tray[selected]&&!tray[selected].used)return selected;
+    for(var i=0;i<tray.length;i++)if(!tray[i].used)return i;
+    return -1;
+  }
+  function afterRescueAction(){
+    render();
+    if(rescuePending&&anyMove()){rescuePending=false;setMsg(tx("blockRescuedMsg"),"good");render();}
+    else if(rescuePending&&!rescuePossible()){rescuePending=false;afterMove();}
+  }
+  $("block-rotate").addEventListener("click",function(){
+    if(over||clearing)return;
+    var idx=activeIdx();if(idx<0)return;
+    snapshot();
+    tray[idx].cells=rotatedCells(tray[idx].cells);
+    selected=idx;sndPlace();setMsg(tx("blockRotatedMsg"),"");
+    afterRescueAction();
+  });
+  $("block-hold").addEventListener("click",function(){
+    if(over||clearing)return;
+    var idx=activeIdx();if(idx<0)return;
+    snapshot();
+    if(!holdPiece){
+      holdPiece=JSON.parse(JSON.stringify(tray[idx]));holdPiece.used=false;
+      tray[idx].used=true;selected=-1;
+      setMsg(tx("blockHeldMsg"),"");
+      if(tray.every(function(pc){return pc.used;}))tray=dealTray();
+    }else{
+      var tmp=JSON.parse(JSON.stringify(tray[idx]));
+      tray[idx]=holdPiece;tray[idx].used=false;
+      holdPiece=tmp;holdPiece.used=false;selected=idx;
+      setMsg(tx("blockSwappedMsg"),"");
+    }
+    sndPlace();afterRescueAction();
+  });
   $("block-hint").addEventListener("click",hint);
   $("block-undo").addEventListener("click",function(){
     /* No undo once the run is over (same rule as the other games):
        reviving a finished board would reopen the end dialog / best-score
        bookkeeping for a run that was already counted. */
-    if(!history.length||over)return;
+    if(!history.length||over||clearing)return;
     usedUndo=true; /* an undo spoils the perfect round, like in the other games */
     var s=history.pop();
     roundGen++; /* discard a pending line-clear from before the undo */
@@ -2899,13 +3044,14 @@ var BlockGame=(function(){
        so re-dealt trays after the undo match the original run. */
     if(s.hintsFree!==undefined)hintsFree=s.hintsFree;
     if(s.trayPos!==undefined)trayPos=s.trayPos;
+    holdPiece=s.holdPiece||null;rescueUsed=!!s.rescueUsed;rescuePending=false;
     selected=-1;setMsg(tx("undoDone"),"");render();
   });
   $("block-restart").addEventListener("click",function(){
     /* Neustart = same run from the start (empty board, same first trays),
        exactly like restart in the other three games. */
     roundGen++;
-    board=new Array(64).fill(-1);score=0;combo=0;lines=0;level=1;selected=-1;history=[];hintsFree=3;over=false;winCounted=false;movesPlaced=0;trayPos=0;usedHint=false;usedUndo=false;
+    board=new Array(64).fill(-1);score=0;combo=0;lines=0;level=1;selected=-1;history=[];hintsFree=3;over=false;winCounted=false;movesPlaced=0;trayPos=0;usedHint=false;usedUndo=false;holdPiece=null;rescueUsed=false;rescuePending=false;clearing=false;
     tray=dealTray();
     setMsg(tx("blockRestartMsg"),"");render();
   });
@@ -2921,13 +3067,13 @@ var BlockGame=(function(){
   $("block-share").addEventListener("click",function(){
     shareResult((daily?tx("shareDailyHead","🧩",tx("appName"),todayLabel()):tx("shareFreeHead","🧩",tx("appName")))+"\n"+tx("blockShareTxt",score.toLocaleString(loc()),lines,level));
   });
-  function serialize(){return {board:board.slice(),tray:JSON.parse(JSON.stringify(tray)),trayLog:JSON.parse(JSON.stringify(trayLog)),trayPos:trayPos,score:score,combo:combo,lines:lines,level:level,moves:movesPlaced,hintsFree:hintsFree,daily:daily,date:todayStr(),over:over,runId:runId,history:history,creditedLevels:creditedLevels,bestAtStart:bestAtStart,usedHint:usedHint,usedUndo:usedUndo};}
+  function serialize(){return {board:board.slice(),tray:JSON.parse(JSON.stringify(tray)),trayLog:JSON.parse(JSON.stringify(trayLog)),trayPos:trayPos,score:score,combo:combo,lines:lines,level:level,moves:movesPlaced,hintsFree:hintsFree,daily:daily,date:todayStr(),over:over,runId:runId,history:history,creditedLevels:creditedLevels,bestAtStart:bestAtStart,usedHint:usedHint,usedUndo:usedUndo,holdPiece:holdPiece,rescueUsed:rescueUsed};}
   function restore(s){
     daily=!!s.daily&&s.date===todayStr();rng=newRng();
     board=(s.board||[]).slice();tray=JSON.parse(JSON.stringify(s.tray||[]));trayLog=JSON.parse(JSON.stringify(s.trayLog||[]));trayPos=s.trayPos||trayLog.length;
     score=s.score||0;combo=s.combo||0;lines=s.lines||0;level=s.level||1;movesPlaced=s.moves||0;hintsFree=(s.hintsFree===undefined?3:s.hintsFree);
     over=!!s.over;winCounted=over;runId=s.runId||("b"+Date.now().toString(36));history=s.history||[];selected=-1;bestAtStart=(s.bestAtStart===undefined?bests.block:s.bestAtStart);roundGen++;
-    creditedLevels=s.creditedLevels||{};endPending=over;usedHint=!!s.usedHint;usedUndo=!!s.usedUndo;
+    creditedLevels=s.creditedLevels||{};endPending=over;clearing=false;usedHint=!!s.usedHint;usedUndo=!!s.usedUndo;holdPiece=s.holdPiece||null;rescueUsed=!!s.rescueUsed;rescuePending=false;
     $("block-mode").textContent=daily?tx("modeDaily"):tx("modeFree");
     setMsg("","");render();
   }
@@ -2946,6 +3092,13 @@ var SortGame=(function(){
   var tubes,moves,score,level,diff=savedSortDiff,sel=-1,history,rng,daily,won,par=0,initial=null,hintsFree=3,hintPenalty=0,bestAtStart=0;
   var combo=0,usedHint=false,usedUndo=false,extraBonus=0,lastMoveTo=-1,endPending=false,extraUsed=false;
   var timeMode=false,timeLeft=0,sortTimerId=null,sortTimerRun=false;
+  /* Neue Level-Arten (Vorschau 31.12.): normal/time/moves/hidden/
+     locked/bonus. Alle Raetsel kommen aus gen() mit Solver-Beweis;
+     locked/bonus sind nur Zusatz-Roehren, nie noetig zum Loesen. */
+  var kind="normal",moveLimit=0,lockedIdx=-1,lockedOpen=false,bonusIdx=-1,bonusAwarded=false,kindBonus=0;
+  var _kindParam=null,_levelParam=0;
+  try{var _qp=new URLSearchParams(location.search);_kindParam=_qp.get("kind");_levelParam=+_qp.get("level")||0;
+    if(["normal","time","moves","hidden","locked","bonus"].indexOf(_kindParam)>=0)kind=_kindParam;}catch(e){}
   var tubesEl=$("sort-tubes");
   /* Few tubes first, like a real ball-sort game: level 1 is 3 colours
      plus 2 empty tubes (5 tubes). One colour more every few levels –
@@ -2996,7 +3149,28 @@ var SortGame=(function(){
   /* --- Time mode: solve against the clock. The budget shrinks with level
      and difficulty; leftover seconds pay 5 bonus points each on a win.
      The timer only runs inside the sort view (same rule as memory). --- */
-  function timeBudget(){return daily?120:Math.max(45,150-(level-1)*6-diff*10);}
+  function timeBudget(){
+    if(kind==="time"&&par>0){var spm=Math.max(2.2,5-level*0.12-diff*0.3);return Math.max(40,Math.ceil(par*spm));}
+    return daily?120:Math.max(45,150-(level-1)*6-diff*10);
+  }
+  function kindRuleTxt(){
+    if(kind==="time")return tx("kindRuleTime");
+    if(kind==="moves")return tx("kindRuleMoves",moveLimit,par);
+    if(kind==="hidden")return tx("kindRuleHidden");
+    if(kind==="locked")return tx("kindRuleLocked");
+    if(kind==="bonus")return tx("kindRuleBonus");
+    return "";
+  }
+  function syncKindSeg(){
+    document.querySelectorAll("#sort-kind-seg button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-kind")===kind);});
+    var note=$("sort-kind-note");if(note)note.textContent=kindRuleTxt();
+    if(moves===0&&!won&&kind!=="normal")setMsg(kindRuleTxt(),"");
+  }
+  function restartRound(){
+    tubes=JSON.parse(JSON.stringify(initial));moves=0;sel=-1;history=[];won=false;combo=0;extraBonus=0;extraUsed=false;kindBonus=0;bonusAwarded=false;lockedOpen=false;
+    hintsFree=hintsAt();hintPenalty=0;usedHint=false;usedUndo=false;
+    stopSortTimer();timeLeft=timeBudget();setMsg(kindRuleTxt(),"");render(); /* Uhr startet erst nach erstem Zug (tap) */
+  }
   function stopSortTimer(){if(sortTimerId){clearInterval(sortTimerId);sortTimerId=null;}sortTimerRun=false;}
   function renderSortTime(){
     var el=$("sort-time");if(!el)return;
@@ -3006,15 +3180,7 @@ var SortGame=(function(){
   /* Full restart of a timed-out round: board, moves AND the per-round
      helpers (free hints, hint penalty, perfect-round flags) all reset –
      "Nochmal versuchen" and the dialog's second button both use this. */
-  function restartTimed(){
-    tubes=JSON.parse(JSON.stringify(initial));moves=0;sel=-1;history=[];won=false;combo=0;extraBonus=0;extraUsed=false;
-    hintsFree=hintsAt();hintPenalty=0;usedHint=false;usedUndo=false;
-    stopSortTimer();timeLeft=timeBudget();
-    setMsg("","");render();
-    /* The countdown restarts right away – waiting for the first move
-       would hand out free thinking time after a "Zeit um!". */
-    startSortTimer();
-  }
+  function restartTimed(){restartRound();}
   function startSortTimer(){
     if(!timeMode||sortTimerRun||won)return;
     sortTimerRun=true;
@@ -3233,17 +3399,26 @@ var SortGame=(function(){
       res={tubes:lt,sol:8};
     }
     tubes=res.tubes;par=res.sol;
+    lockedIdx=-1;lockedOpen=false;bonusIdx=-1;bonusAwarded=false;kindBonus=0;
+    if(kind==="locked"&&!daily){tubes.push([]);lockedIdx=tubes.length-1;}
+    if(kind==="bonus"&&!daily){for(var bi=tubes.length-1;bi>=0;bi--){if(!tubes[bi].length){bonusIdx=bi;break;}}if(bonusIdx<0){tubes.push([]);bonusIdx=tubes.length-1;}}
+    var bufF=Math.max(1.15,1.7-level*0.03-diff*0.05);
+    moveLimit=Math.ceil(par*bufF)+2;
     initial=JSON.parse(JSON.stringify(tubes));
     moves=0;sel=-1;history=[];won=false;extraUsed=false;
   }
   function reset(isDaily){
-    daily=!!isDaily;gen();
+    daily=!!isDaily;
+    /* Tagesraetsel immer Normal-Art: Anzeige/Pille/Uhr nie von
+       vorher gewaehlter Art uebernehmen. */
+    if(daily){kind="normal";timeMode=false;syncModeSeg();}
+    gen();
     hintsFree=hintsAt();hintPenalty=0;bestAtStart=bests.sort;
     combo=0;usedHint=false;usedUndo=false;extraBonus=0;endPending=false;
     stopSortTimer();timeLeft=timeBudget();
     pulseIn(tubesEl);
     $("sort-mode").textContent=daily?tx("modeDaily"):tx("modeFree");
-    setMsg("","");render();
+    syncKindSeg();setMsg(kindRuleTxt(),"");render();
   }
   function isWon(){
     return tubes.every(function(t){
@@ -3319,13 +3494,19 @@ var SortGame=(function(){
   }
   function render(){
     var doneCount=tubes.filter(tubeDone).length;
-    score=Math.max(0,doneCount*150+(won?Math.max(150,1000-Math.max(0,moves-par)*(diff>=3?40:30)):0)+extraBonus-hintPenalty);
+    score=Math.max(0,doneCount*150+(won?Math.max(150,1000-Math.max(0,moves-par)*(diff>=3?40:30)):0)+extraBonus+kindBonus-hintPenalty);
     $("sort-moves").textContent=moves;
     $("sort-combo").textContent="×"+combo;
     renderSortTime();
     $("sort-par").textContent=tx("parFmt",par);
     $("sort-score").textContent=score.toLocaleString(loc());
     $("sort-level").textContent=level;
+    var kp=$("sort-kind-pill"),kt=$("sort-kind-txt");
+    if(kp&&kt){
+      var pillTxt=kind==="moves"?tx("kindPillMoves",moves,moveLimit):kind==="hidden"?tx("kindPillHidden"):kind==="locked"?(lockedOpen?"🔓":tx("kindPillLocked")):kind==="bonus"?tx("kindPillBonus"):"";
+      kp.hidden=!pillTxt;kt.textContent=pillTxt;
+    }
+    syncKindSeg();
     $("sort-mode").textContent=daily?tx("modeDaily"):tx("modeFree");
     updateNextNote();
     if(score>bests.sort&&won)bests.sort=score;
@@ -3336,16 +3517,18 @@ var SortGame=(function(){
       var tube=document.createElement("button");
       /* Valid targets glow green while a ball is lifted, so the next
          tap is obvious; the selected tube itself gets the orange ring. */
-      var canTake=sel>=0&&i!==sel&&t.length<CAP&&(!t.length||t[t.length-1]===tubes[sel][tubes[sel].length-1]);
-      tube.className="tube"+(sel===i?" sel":"")+(tubeDone(t)?" done":"")+(canTake?" target":"");
+      var isLocked=(i===lockedIdx&&!lockedOpen);
+      var canTake=sel>=0&&i!==sel&&!isLocked&&t.length<CAP&&(!t.length||t[t.length-1]===tubes[sel][tubes[sel].length-1]);
+      tube.className="tube"+(sel===i?" sel":"")+(tubeDone(t)?" done":"")+(canTake?" target":"")+(isLocked?" locked":"")+(i===bonusIdx&&!bonusAwarded?" bonus-tube":"");
       tube.setAttribute("aria-label",tx("laneLabel",i+1)+(t.length?tx("laneTopSuffix",colorName(t[t.length-1])):tx("laneEmptySuffix")));
       for(var k=0;k<CAP;k++){
         if(k<t.length){
           var b=document.createElement("div");
           /* Only the ball that was actually just placed pops in – every
              other render (selecting, hints, undo) stays still. */
-          b.className="ball pat"+(t[k]%9)+((i===lastMoveTo&&k===t.length-1)?" new":"");
-          b.textContent=BALL_SHAPES[t[k]%BALL_SHAPES.length];
+          var isHidden=(kind==="hidden"&&k<t.length-1&&!tubeDone(t));
+          b.className="ball pat"+(t[k]%9)+((i===lastMoveTo&&k===t.length-1)?" new":"")+(isHidden?" hidden-ball":"");
+          b.textContent=isHidden?"?":BALL_SHAPES[t[k]%BALL_SHAPES.length];
           b.setAttribute("aria-hidden","true");
           b.style.setProperty("--ball-c",COLORS[t[k]]);
           tube.appendChild(b);
@@ -3392,6 +3575,7 @@ var SortGame=(function(){
   }
   function tap(i){
     if(won)return;
+    if(i===lockedIdx&&!lockedOpen){setMsg(tx("kindLockedMsg"),"bad");sndBad();shakeTube(i);return;}
     if(sel===-1){
       if(!tubes[i].length){setMsg(tx("laneEmptyMsg"),"bad");sndBad();shakeTube(i);return;}
       if(tubeDone(tubes[i])){setMsg(tx("laneDoneMsg"),"");shakeTube(i);return;}
@@ -3403,7 +3587,7 @@ var SortGame=(function(){
     if(to.length>=CAP){setMsg(tx("targetFullMsg"),"bad");sndBad();shakeTube(i);return;}
     if(to.length&&to[to.length-1]!==ball){setMsg(tx("noFitMsg"),"bad");sndBad();shakeTube(i);return;}
     var targetWasDone=tubeDone(to);
-    history.push({t:JSON.stringify(tubes),c:combo,m:moves,e:extraUsed});if(history.length>60)history.shift();
+    history.push({t:JSON.stringify(tubes),c:combo,m:moves,e:extraUsed,lo:lockedOpen,ba:bonusAwarded,kb:kindBonus});if(history.length>60)history.shift();
     to.push(from.pop());moves++;sel=-1;lastMoveTo=i;sndPlace();startSortTimer();
     var justDone=(tubeDone(to)&&!targetWasDone)?i:-1;
     /* Combo = CONSECUTIVE tube-completing moves. Any successful move that
@@ -3414,6 +3598,7 @@ var SortGame=(function(){
     }else combo=0;
     if(isWon()){
       won=true;
+      if(kind==="bonus"&&justDone===bonusIdx&&!bonusAwarded){bonusAwarded=true;kindBonus+=300;}
       var timeBonus=0;
       if(timeMode){stopSortTimer();timeBonus=timeLeft*5;extraBonus=timeBonus;}
       render();
@@ -3428,7 +3613,16 @@ var SortGame=(function(){
       noteWin("Sort",{stars:st,perfect:!usedHint&&!usedUndo,level:true,id:"win|sort|"+(daily?"d"+todayStr():"f")+"|"+diff+"|"+level+"|"+hashStr(JSON.stringify(initial))});
       showWinOverlay();
       setMsg(tx("solvedMsg",moves)+"★".repeat(st)+"☆".repeat(3-st),"good");
-    }else{render();if(justDone>=0){celebrateTube(justDone);sndGood();if(combo>=2)comboPop(tx("comboPopTxt",combo));}}
+    }else{
+      var kindMsg="";
+      if(kind==="locked"&&!lockedOpen&&tubes.filter(tubeDone).length>=1){lockedOpen=true;kindMsg=tx("kindUnlockMsg");}
+      if(kind==="bonus"&&justDone===bonusIdx&&!bonusAwarded){bonusAwarded=true;kindBonus+=300;kindMsg=tx("kindBonusMsg");}
+      render();
+      if(justDone>=0){celebrateTube(justDone);sndGood();if(combo>=2)comboPop(tx("comboPopTxt",combo));}
+      if(kindMsg)setMsg(kindMsg,"good");
+      if(kind==="moves"&&moves>=moveLimit){sndBad();setMsg(tx("kindMovesMsg"),"bad");
+        showOverlay(tx("kindMovesOverT"),tx("kindMovesOverX",moveLimit),tx("tryAgain"),function(){restartRound();},tx("restartWord"),function(){restartRound();});}
+    }
   }
   level=savedSortLevel;
   document.querySelectorAll("#sort-diff button").forEach(function(x){x.classList.toggle("on",+x.dataset.diff===diff);});
@@ -3461,12 +3655,21 @@ var SortGame=(function(){
       var tm=b.getAttribute("data-smode")==="time";
       if(tm===timeMode)return;
       var apply=function(){
-        timeMode=tm;syncModeSeg();reset(daily);
+        timeMode=tm;if(tm)kind="time";else if(kind==="time")kind="normal";syncModeSeg();reset(daily);
         setMsg(timeMode?tx("timeModeMsg"):tx("normalModeMsg"),"");
       };
       if(moves>0&&!won){
         askConfirm(tx("modeAskT"),tx("modeAskX"),tx("askYesChange"),apply);
       }else apply();
+    });
+  });
+  document.querySelectorAll("#sort-kind-seg button").forEach(function(b){
+    b.addEventListener("click",function(){
+      var nk=b.getAttribute("data-kind");
+      if(nk===kind)return;
+      if(daily){setMsg(tx("diffDailyMsg"),"bad");sndBad();return;}
+      var apply=function(){kind=nk;timeMode=(nk==="time");syncModeSeg();reset(daily);};
+      if(moves>0&&!won)askConfirm(tx("modeAskT"),tx("modeAskX"),tx("askYesChange"),apply);else apply();
     });
   });
   function findHintMove(){
@@ -3479,6 +3682,7 @@ var SortGame=(function(){
       var allSame=from.every(function(x){return x===ball;});
       for(var t=0;t<tubes.length;t++){
         if(t===f)continue;
+        if(t===lockedIdx&&!lockedOpen)continue;
         var to=tubes[t];
         if(to.length&&to.length<CAP&&to[to.length-1]===ball)return [f,t];
         if(!to.length&&!allSame&&!emptyMove)emptyMove=[f,t];
@@ -3515,7 +3719,7 @@ var SortGame=(function(){
      games. Undo takes it back again (history carries extraUsed). */
   $("sort-extra").addEventListener("click",function(){
     if(won||extraUsed)return;
-    history.push({t:JSON.stringify(tubes),c:combo,m:moves,e:extraUsed});if(history.length>60)history.shift();
+    history.push({t:JSON.stringify(tubes),c:combo,m:moves,e:extraUsed,lo:lockedOpen,ba:bonusAwarded,kb:kindBonus});if(history.length>60)history.shift();
     tubes.push([]);extraUsed=true;sel=-1;
     sndGood();setMsg(tx("extraTubeMsg"),"good");render();
   });
@@ -3526,18 +3730,13 @@ var SortGame=(function(){
     usedUndo=true;
     var h=history.pop();
     if(typeof h==="string"){tubes=JSON.parse(h);moves=Math.max(0,moves-1);} /* old saves stored plain tube JSON */
-    else{tubes=JSON.parse(h.t);combo=h.c||0;moves=(h.m!==undefined?h.m:Math.max(0,moves-1));extraUsed=!!h.e;} /* undo restores combo, moves and the extra tube */
+    else{tubes=JSON.parse(h.t);combo=h.c||0;moves=(h.m!==undefined?h.m:Math.max(0,moves-1));extraUsed=!!h.e;lockedOpen=!!h.lo;bonusAwarded=!!h.ba;kindBonus=h.kb||0;} /* undo restores combo, moves and the extra tube */
     sel=-1;won=false;
     setMsg(tx("undoDone"),"");render();
   });
   $("sort-restart").addEventListener("click",function(){
     if(!initial)return;
-    tubes=JSON.parse(JSON.stringify(initial));moves=0;sel=-1;history=[];won=false;hintsFree=hintsAt();hintPenalty=0;extraUsed=false;
-    combo=0;usedHint=false;usedUndo=false;extraBonus=0;stopSortTimer();timeLeft=timeBudget();
-    setMsg(tx("sortRestartMsg"),"");render();
-    /* Same rule as Memory's restart: the countdown restarts right away,
-       not only on the first move after the restart. */
-    startSortTimer();
+    restartRound();setMsg(tx("sortRestartMsg"),"");
   });
   $("sort-new").addEventListener("click",function(){reset(daily);setMsg(daily?tx("newDailyMsg"):tx("newFreeMsg"),"");});
   $("sort-free").addEventListener("click",function(){leaveDailyAll();toast(tx("freeToast"));});
@@ -3545,24 +3744,27 @@ var SortGame=(function(){
   $("sort-share").addEventListener("click",function(){
     shareResult((daily?tx("shareDailyHead","🚗",tx("appName"),todayLabel()):tx("shareFreeHead","🚗",tx("appName")))+"\n"+tx("sortShareTxt",level,numColors())+(won?tx("sortShareWon",moves,"★".repeat(stars())+"☆".repeat(3-stars())):tx("sortShareNow",moves))+tx("sharePtsSuffix",score.toLocaleString(loc())));
   });
-  function serialize(){return {tubes:JSON.parse(JSON.stringify(tubes)),initial:JSON.parse(JSON.stringify(initial)),moves:moves,level:level,diff:diff,daily:daily,date:todayStr(),won:won,par:par,hintsFree:hintsFree,hintPenalty:hintPenalty,history:history,combo:combo,usedHint:usedHint,usedUndo:usedUndo,extraBonus:extraBonus,extraUsed:extraUsed,timeMode:timeMode,timeLeft:timeLeft,bestAtStart:bestAtStart};}
+  function serialize(){return {tubes:JSON.parse(JSON.stringify(tubes)),initial:JSON.parse(JSON.stringify(initial)),moves:moves,level:level,diff:diff,daily:daily,date:todayStr(),won:won,par:par,hintsFree:hintsFree,hintPenalty:hintPenalty,history:history,combo:combo,usedHint:usedHint,usedUndo:usedUndo,extraBonus:extraBonus,extraUsed:extraUsed,kind:kind,moveLimit:moveLimit,lockedIdx:lockedIdx,lockedOpen:lockedOpen,bonusIdx:bonusIdx,bonusAwarded:bonusAwarded,kindBonus:kindBonus,timeMode:timeMode,timeLeft:timeLeft,bestAtStart:bestAtStart};}
   function restore(s){
     tubes=JSON.parse(JSON.stringify(s.tubes));initial=JSON.parse(JSON.stringify(s.initial||s.tubes));
     moves=s.moves||0;level=s.level||1;diff=(s.diff===undefined?savedSortDiff:s.diff);daily=!!s.daily&&s.date===todayStr();won=!!s.won;par=s.par||0;
     hintsFree=Math.min((s.hintsFree===undefined?hintsAt():s.hintsFree),hintsAt());hintPenalty=s.hintPenalty||0;history=s.history||[];sel=-1;bestAtStart=(s.bestAtStart===undefined?bests.sort:s.bestAtStart);
     combo=s.combo||0;usedHint=!!s.usedHint;usedUndo=!!s.usedUndo;extraBonus=s.extraBonus||0;extraUsed=!!s.extraUsed;
-    timeMode=!!s.timeMode;stopSortTimer();timeLeft=timeMode?(s.timeLeft||timeBudget()):0;syncModeSeg();
+    kind=s.kind||"normal";moveLimit=s.moveLimit||0;lockedIdx=(s.lockedIdx===undefined?-1:s.lockedIdx);lockedOpen=!!s.lockedOpen;bonusIdx=(s.bonusIdx===undefined?-1:s.bonusIdx);bonusAwarded=!!s.bonusAwarded;kindBonus=s.kindBonus||0;
+    timeMode=!!s.timeMode;
+    if(daily){kind="normal";timeMode=false;lockedIdx=-1;lockedOpen=false;bonusIdx=-1;bonusAwarded=false;kindBonus=0;}stopSortTimer();timeLeft=timeMode?(s.timeLeft||timeBudget()):0;syncModeSeg();
     endPending=won;
     savedSortLevel=level;savedSortDiff=diff;
     document.querySelectorAll("#sort-diff button").forEach(function(x){x.classList.toggle("on",+x.dataset.diff===diff);});
     $("sort-mode").textContent=daily?tx("modeDaily"):tx("modeFree");
     setMsg("","");render();
   }
-  if(savedGames&&savedGames.sort&&savedGames.sort.tubes)restore(savedGames.sort);else reset(false);
+  if(_kindParam){if(_levelParam>0){level=_levelParam;savedSortLevel=level;}timeMode=(kind==="time");syncModeSeg();reset(false);}
+  else if(savedGames&&savedGames.sort&&savedGames.sort.tubes)restore(savedGames.sort);else reset(false);
   return {startDaily:function(){reset(true);},redraw:function(){render();},
     newGame:function(){
       /* "Neues Spiel" also resets the difficulty and the time mode. */
-      level=1;savedSortLevel=1;diff=1;savedSortDiff=1;timeMode=false;syncModeSeg();
+      level=1;savedSortLevel=1;diff=1;savedSortDiff=1;timeMode=false;kind="normal";syncModeSeg();
       document.querySelectorAll("#sort-diff button").forEach(function(x){x.classList.toggle("on",+x.dataset.diff===diff);});
       persistProgress();reset(false);
     },
@@ -3576,7 +3778,7 @@ var SortGame=(function(){
 /* ================= GAME 3: ARROW PUZZLE ================= */
 var ArrowGame=(function(){
   var DIRS=[{a:"↑",dr:-1,dc:0},{a:"→",dr:0,dc:1},{a:"↓",dr:1,dc:0},{a:"←",dr:0,dc:-1}];
-  var size,cells,score,combo,lives,level,rng,daily,history,over,wonGame,initial,levelStartScore,hintsFree,bestAtStart=0,roundGen=0,usedHint=false,usedUndo=false,endPending="";
+  var size,cells,score,combo,lives,level,rng,daily,history,over,wonGame,initial,levelStartScore,hintsFree,bestAtStart=0,roundGen=0,usedHint=false,usedUndo=false,endPending="",warned=false,flying=false,blockerKeys={};
   var boardEl=$("arrow-board");
   function setMsg(t,cls){var m=$("arrow-msg");m.textContent=t;m.className="msg "+(cls||"");}
   function gen(){
@@ -3593,35 +3795,78 @@ var ArrowGame=(function(){
     /* Constructive build: every new arrow's exit path avoids all arrows placed
        before it, so removing the arrows in reverse placement order always works.
        The puzzle is therefore guaranteed solvable (verified by generator tests). */
-    var bestCells=null,bestPlaced=-1;
-    for(var attempt=0;attempt<80;attempt++){
-      cells={};
-      var placed=0,guard=0,lastPlace=0;
-      while(placed<count&&guard<(size>=8?8000:5000)){
-        guard++;
-        if(guard-lastPlace>2500)break; /* board saturated – try a fresh layout */
-        var r,c;
-        if(placed>0&&rng()<(gl>=4?0.85:0.72)){
-          /* bias: sit on the exit path of an existing arrow to create blocking chains */
-          var keys=Object.keys(cells);
-          var a=cells[keys[Math.floor(rng()*keys.length)]];
-          var d0=DIRS[a.dir],pc=[],pr=a.r+d0.dr,pcc=a.c+d0.dc;
-          while(pr>=0&&pr<size&&pcc>=0&&pcc<size){if(!cells[pr+","+pcc])pc.push([pr,pcc]);pr+=d0.dr;pcc+=d0.dc;}
-          if(!pc.length)continue;
-          var pick=pc[Math.floor(rng()*pc.length)];r=pick[0];c=pick[1];
-        }else{
-          r=Math.floor(rng()*size);c=Math.floor(rng()*size);
-        }
-        var key=r+","+c;
-        if(cells[key])continue;
-        var dir=Math.floor(rng()*4),d=DIRS[dir],rr=r+d.dr,cc=c+d.dc,clear=true;
-        while(rr>=0&&rr<size&&cc>=0&&cc<size){if(cells[rr+","+cc]){clear=false;break;}rr+=d.dr;cc+=d.dc;}
-        if(!clear)continue;
-        cells[key]={r:r,c:c,dir:dir,color:placed%COLORS.length};
-        placed++;lastPlace=guard;
+    var bestCells=null,bestPlaced=-1,bestScore=-1e9;
+    function layoutStats(map){
+      var keys=Object.keys(map),free=0;
+      function clearOf(a){
+        var d=DIRS[a.dir],r=a.r+d.dr,c=a.c+d.dc;
+        while(r>=0&&r<size&&c>=0&&c<size){if(map[r+","+c])return false;r+=d.dr;c+=d.dc;}
+        return true;
       }
-      if(placed>bestPlaced){bestPlaced=placed;bestCells=JSON.parse(JSON.stringify(cells));}
-      if(placed===count){initial=JSON.parse(JSON.stringify(cells));return;}
+      keys.forEach(function(k){if(clearOf(map[k]))free++;});
+      /* Longest blocking chain: depth of an arrow = 1 + deepest arrow
+         standing in its exit path (memoised, cycle-safe). */
+      var memo={},visiting={};
+      function depth(k){
+        if(memo[k]!==undefined)return memo[k];
+        if(visiting[k])return 0;
+        visiting[k]=1;
+        var a=map[k],d=DIRS[a.dir],r=a.r+d.dr,c=a.c+d.dc,best=0;
+        while(r>=0&&r<size&&c>=0&&c<size){
+          if(map[r+","+c])best=Math.max(best,depth(r+","+c));
+          r+=d.dr;c+=d.dc;
+        }
+        visiting[k]=0;memo[k]=best+1;return memo[k];
+      }
+      var maxDepth=0;keys.forEach(function(k){maxDepth=Math.max(maxDepth,depth(k));});
+      return {free:free,depth:maxDepth,total:keys.length};
+    }
+    for(var attempt=0;attempt<240;attempt++){
+      /* Lane construction: arrows sit in a few rows (or columns) and
+         mostly point along their lane, so each lane forms a chain and
+         only its head is free. That keeps the free share under 25%
+         while a greedy solver check proves the board solvable. */
+      cells={};
+      var transpose=rng()<0.5;
+      var active=Math.max(2,Math.min(size,Math.ceil(count/(size*0.8))));
+      var lanes=[];
+      for(var li=0;li<size;li++)lanes.push(li);
+      for(var li2=lanes.length-1;li2>0;li2--){var lj=Math.floor(rng()*(li2+1));var lt=lanes[li2];lanes[li2]=lanes[lj];lanes[lj]=lt;}
+      lanes=lanes.slice(0,active);
+      var base=Math.floor(count/active),rem=count-base*active,placed=0;
+      lanes.forEach(function(lane,idx){
+        var k=Math.min(size,base+(idx<rem?1:0));
+        var positions=[];
+        for(var pp=0;pp<size;pp++)positions.push(pp);
+        for(var pi=positions.length-1;pi>0;pi--){var pj=Math.floor(rng()*(pi+1));var pt=positions[pi];positions[pi]=positions[pj];positions[pj]=pt;}
+        var mainDir=transpose?(rng()<0.5?0:2):(rng()<0.5?1:3);
+        positions.slice(0,k).forEach(function(pos){
+          var r=transpose?pos:lane,c=transpose?lane:pos;
+          var dir=mainDir;
+          if(rng()<0.18)dir=transpose?(rng()<0.5?1:3):(rng()<0.5?0:2);
+          cells[r+","+c]={r:r,c:c,dir:dir,color:placed%COLORS.length};
+          placed++;
+        });
+      });
+      /* Solver proof: greedily remove free arrows until empty. */
+      var sim=JSON.parse(JSON.stringify(cells)),solvable=true,guard2=0;
+      while(Object.keys(sim).length&&guard2++<500){
+        var progressed=false;
+        Object.keys(sim).forEach(function(k){
+          var a=sim[k];if(!a)return;
+          var d=DIRS[a.dir],r=a.r+d.dr,c=a.c+d.dc,clear=true;
+          while(r>=0&&r<size&&c>=0&&c<size){if(sim[r+","+c]){clear=false;break;}r+=d.dr;c+=d.dc;}
+          if(clear){delete sim[k];progressed=true;}
+        });
+        if(!progressed){solvable=false;break;}
+      }
+      if(!solvable)continue;
+      var st=layoutStats(cells);
+      var freeTarget=Math.max(1,Math.floor(count*0.24));
+      var depthTarget=Math.min(size,1+Math.ceil(gl/2));
+      var layoutScore=placed*100-Math.max(0,st.free-freeTarget)*35-Math.max(0,depthTarget-st.depth)*12+st.depth*2;
+      if(layoutScore>bestScore){bestScore=layoutScore;bestPlaced=placed;bestCells=JSON.parse(JSON.stringify(cells));}
+      if(placed===count&&st.free<=freeTarget&&st.depth>=depthTarget){initial=JSON.parse(JSON.stringify(cells));return;}
     }
     /* Target density not reached: keep the densest layout found (still
        guaranteed solvable by the same reverse-order construction). */
@@ -3639,7 +3884,7 @@ var ArrowGame=(function(){
     daily=!!isDaily;gen();
     if(!keepScore){score=0;bestAtStart=bests.arrow;}
     levelStartScore=score;
-    combo=0;lives=3;history=[];over=false;wonGame=false;hintsFree=3;roundGen++;usedHint=false;usedUndo=false;endPending="";
+    combo=0;lives=3;history=[];over=false;wonGame=false;hintsFree=3;roundGen++;usedHint=false;usedUndo=false;endPending="";warned=false;flying=false;blockerKeys={};
     pulseIn(boardEl);
     $("arrow-mode").textContent=daily?tx("modeDaily"):tx("modeFree");
     setMsg("","");render();
@@ -3647,7 +3892,7 @@ var ArrowGame=(function(){
   function render(){
     var left=Object.keys(cells).length;
     $("arrow-score").textContent=score.toLocaleString(loc());
-    $("arrow-combo").textContent="×"+Math.max(1,combo);
+    $("arrow-combo").textContent="×"+Math.min(5,Math.max(1,combo));
     $("arrow-left").textContent=left;
     $("arrow-level").textContent=level;
     $("arrow-mode").textContent=daily?tx("modeDaily"):tx("modeFree");
@@ -3662,7 +3907,7 @@ var ArrowGame=(function(){
       var cell=document.createElement("div");cell.className="acell";
       var a=cells[r+","+c];
       if(a){
-        var b=document.createElement("button");b.className="arrow-btn";
+        var b=document.createElement("button");b.className="arrow-btn"+(blockerKeys[r+","+c]?" blocker":"");
         b.dataset.key=r+","+c;
         b.style.background=COLORS[a.color];b.textContent=DIRS[a.dir].a;
         b.setAttribute("aria-label",tx("arrowAriaLabel",DIRS[a.dir].a));
@@ -3671,7 +3916,7 @@ var ArrowGame=(function(){
       }
       boardEl.appendChild(cell);
     }
-    $("arrow-undo").disabled=!history.length||wonGame||over;
+    $("arrow-undo").disabled=!history.length||wonGame||over||flying;
     $("arrow-hint").innerHTML="💡"+(hintsFree>0?'<span class="cost">'+tx("hintFreeTxt",hintsFree)+'</span>':'<span class="cost">'+tx("hintCostTxt")+'</span>');
     $("arrow-new").textContent=daily?tx("samePuzzle"):tx("newPuzzle");
     persistProgress();
@@ -3692,19 +3937,25 @@ var ArrowGame=(function(){
     showOverlay(tx("noLivesT"),tx("arrowOverX",level,score.toLocaleString(loc())),tx("tryAgain"),function(){reset(daily);},tx("ovClose"));
   }
   function tap(key,btn){
-    if(over||wonGame)return;
+    if(over||wonGame||flying)return;
     var a=cells[key];if(!a)return;
     if(pathClear(a)){
       history.push({key:key,arrow:a,score:score,combo:combo,lives:lives});if(history.length>60)history.shift();
       combo++;
       if(combo>stats.maxCombo){stats.maxCombo=combo;checkAch();}
-      var gained=50*combo;score+=gained;
+      /* Punkte Level 1-6 angeglichen und niedriger: mehr Pfeile in
+         hoeheren Leveln zahlen weniger je Pfeil, Gesamt steigt nur
+         glatt (ca. 620/850/969/1070/1184/1202 statt bis 6200).
+         Combo bleibt gedeckelt x5. Tagesraetsel = Level-3-Werte. */
+      var pts=[[40,10],[30,8],[25,6],[20,5],[18,4],[16,3],[15,3]];
+      var pp=pts[Math.min(6,Math.max(1,daily?3:level))-1];
+      var gained=pp[0]+pp[1]*(Math.min(combo,5)-1);score+=gained;flying=true;
       var d=DIRS[a.dir];
       btn.style.transform="translate("+(d.dc*140)+"%, "+(d.dr*140)+"%)";btn.style.opacity="0";
       sndGood();
       (function(g){setTimeout(function(){
         if(g!==roundGen)return; /* undone/restarted meanwhile – discard the flight */
-        delete cells[key];render();
+        delete cells[key];flying=false;render();
         if(Object.keys(cells).length===0){
           wonGame=true;
           var isRec=score>bestAtStart;
@@ -3721,12 +3972,29 @@ var ArrowGame=(function(){
           setMsg(tx("levelDoneMsg"),"good");
         }
       },reducedMotion?30:300);})(roundGen);
-      setMsg(tx("arrowFreeMsg",gained,combo),"good");
+      $("arrow-score").textContent=score.toLocaleString(loc());$("arrow-combo").textContent="×"+Math.min(5,Math.max(1,combo));$("arrow-undo").disabled=true;
+      setMsg(tx("arrowFreeMsg",gained,Math.min(5,combo)),"good");
       floatPts("+"+gained,btn);
       if(combo>=3)comboPop(tx("comboPopTxt",combo));
     }else{
-      combo=0;lives--;sndBad();
+      combo=0;sndBad();
       btn.classList.remove("shake");void btn.offsetWidth;btn.classList.add("shake");
+      /* Show exactly which arrows block the path. */
+      var bd=DIRS[a.dir],br=a.r+bd.dr,bc=a.c+bd.dc;blockerKeys={};
+      while(br>=0&&br<size&&bc>=0&&bc<size){
+        if(cells[br+","+bc])blockerKeys[br+","+bc]=1;
+        br+=bd.dr;bc+=bd.dc;
+      }
+      /* Blocker bleiben ueber das folgende render() sichtbar (Klasse
+         kommt aus blockerKeys), erst nach 900 ms wieder aus. */
+      (function(keys){setTimeout(function(){keys.forEach(function(k){delete blockerKeys[k];var el=boardEl.querySelector('.arrow-btn[data-key="'+k+'"]');if(el)el.classList.remove("blocker");});},900);})(Object.keys(blockerKeys));
+      if(!warned){
+        /* Fair error rule: the first blocked tap per level is a free
+           warning, only later mistakes cost a life. */
+        warned=true;
+        setMsg(tx("arrowWarnMsg"),"bad");render();return;
+      }
+      lives--;
       if(lives<=0){
         over=true;
         if(score>bests.arrow)bests.arrow=score; /* game end: best counts */
@@ -3740,7 +4008,7 @@ var ArrowGame=(function(){
   }
   level=savedArrowLevel;
   $("arrow-hint").addEventListener("click",function(){
-    if(over||wonGame)return;
+    if(over||wonGame||flying)return;
     var keys=Object.keys(cells);
     for(var i=0;i<keys.length;i++){
       if(pathClear(cells[keys[i]])){
@@ -3760,7 +4028,7 @@ var ArrowGame=(function(){
   $("arrow-undo").addEventListener("click",function(){
     /* Locked after a win or game over (undo + replay would farm wins),
        and undo NEVER refunds a lost life: lives stay exactly as they are. */
-    if(!history.length||wonGame||over)return;
+    if(!history.length||wonGame||over||flying)return;
     roundGen++; /* discard a flight that is still in the air */
     usedUndo=true; /* an undo spoils the perfect round (but never refunds a life) */
     var h=history.pop();cells[h.key]=h.arrow;score=h.score;combo=h.combo;
@@ -3769,13 +4037,13 @@ var ArrowGame=(function(){
   $("arrow-restart").addEventListener("click",function(){
     if(!initial)return;
     roundGen++;
-    cells=JSON.parse(JSON.stringify(initial));score=levelStartScore;combo=0;lives=3;history=[];over=false;wonGame=false;hintsFree=3;usedHint=false;usedUndo=false;endPending="";
+    cells=JSON.parse(JSON.stringify(initial));score=levelStartScore;combo=0;lives=3;history=[];over=false;wonGame=false;hintsFree=3;usedHint=false;usedUndo=false;endPending="";warned=false;flying=false;blockerKeys={};
     setMsg(tx("arrowRestartMsg"),"");render();
   });
   $("arrow-new").addEventListener("click",function(){
     roundGen++;
     if(daily){reset(true);setMsg(tx("newDailyMsg"),"");return;}
-    gen();levelStartScore=score;combo=0;lives=3;history=[];over=false;wonGame=false;hintsFree=3;usedHint=false;usedUndo=false;endPending="";
+    gen();levelStartScore=score;combo=0;lives=3;history=[];over=false;wonGame=false;hintsFree=3;usedHint=false;usedUndo=false;endPending="";warned=false;flying=false;blockerKeys={};
     setMsg(tx("newFreeMsg"),"");render();
   });
   $("arrow-free").addEventListener("click",function(){leaveDailyAll();toast(tx("freeToast"));});
@@ -3783,13 +4051,13 @@ var ArrowGame=(function(){
   $("arrow-share").addEventListener("click",function(){
     shareResult((daily?tx("shareDailyHead","➤",tx("appName"),todayLabel()):tx("shareFreeHead","➤",tx("appName")))+"\n"+tx("arrowShareTxt",level,score.toLocaleString(loc()),Object.keys(cells).length));
   });
-  function serialize(){return {cells:JSON.parse(JSON.stringify(cells)),initial:JSON.parse(JSON.stringify(initial)),size:size,score:score,combo:combo,lives:lives,level:level,daily:daily,date:todayStr(),over:over,wonGame:wonGame,levelStartScore:levelStartScore,hintsFree:hintsFree,history:history,usedHint:usedHint,usedUndo:usedUndo,bestAtStart:bestAtStart};}
+  function serialize(){return {cells:JSON.parse(JSON.stringify(cells)),initial:JSON.parse(JSON.stringify(initial)),size:size,score:score,combo:combo,lives:lives,level:level,daily:daily,date:todayStr(),over:over,wonGame:wonGame,levelStartScore:levelStartScore,hintsFree:hintsFree,history:history,usedHint:usedHint,usedUndo:usedUndo,bestAtStart:bestAtStart,warned:warned};}
   function restore(s){
     daily=!!s.daily&&s.date===todayStr();
     cells=JSON.parse(JSON.stringify(s.cells||{}));initial=JSON.parse(JSON.stringify(s.initial||s.cells||{}));
     size=s.size||5;score=s.score||0;combo=s.combo||0;lives=(s.lives===undefined?3:s.lives);level=s.level||1;
     over=!!s.over;wonGame=!!s.wonGame;levelStartScore=s.levelStartScore||0;hintsFree=(s.hintsFree===undefined?3:s.hintsFree);history=s.history||[];bestAtStart=(s.bestAtStart===undefined?bests.arrow:s.bestAtStart);roundGen++;
-    usedHint=!!s.usedHint;usedUndo=!!s.usedUndo;endPending=wonGame?"win":(over?"over":"");
+    usedHint=!!s.usedHint;usedUndo=!!s.usedUndo;warned=!!s.warned;flying=false;blockerKeys={};endPending=wonGame?"win":(over?"over":"");
     savedArrowLevel=level;
     $("arrow-mode").textContent=daily?tx("modeDaily"):tx("modeFree");
     setMsg("","");render();
@@ -3807,7 +4075,7 @@ var ArrowGame=(function(){
 var MemoryGame=(function(){
   var SYMBOLS=["🍎","🍋","🍇","🍓","🍊","🥝","🍑","🫐","🍉","🍒","🥭","🍍","🍌","🍐","🥥","🍈"];
   var deck,states,firstIdx,matched,moves,score,streak,level,rng,daily,history,lock,wonGame,hintsFree,par,pairs,cols,initialDeck,bestAtStart=0,peekPair=null,roundGen=0,usedHint=false,usedUndo=false,endPending=false;
-  var timeLeft=0,timerId=null,timerOn=false,timerRunning=false;
+  var timeLeft=0,timerId=null,timerOn=false,timerRunning=false,previewing=false,previewId=null;
   var boardEl=$("mem-board");
   function setMsg(t,cls){var m=$("mem-msg");m.textContent=t;m.className="msg "+(cls||"");}
   function cfg(){
@@ -3815,10 +4083,12 @@ var MemoryGame=(function(){
     if(daily)return{pairs:9,cols:6};
     /* Pairs keep climbing: 6 → 9 → 12 → 14 → 16, so higher levels stay
        demanding long after the old 12-pair cap. */
+    /* Smooth ramp, always 4 rows: 6, 8, 10, 12, 14, 16 pairs. */
     if(level<=1)return{pairs:6,cols:4};
-    if(level===2)return{pairs:9,cols:6};
-    if(level===3)return{pairs:12,cols:6};
-    if(level===4)return{pairs:14,cols:7};
+    if(level===2)return{pairs:8,cols:4};
+    if(level===3)return{pairs:10,cols:5};
+    if(level===4)return{pairs:12,cols:6};
+    if(level===5)return{pairs:14,cols:7};
     return{pairs:16,cols:8};
   }
   function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}timerRunning=false;}
@@ -3831,7 +4101,10 @@ var MemoryGame=(function(){
        count, or more pairs would mean more time instead of less. */
     var effLevel=daily?2:level;
     timerOn=effLevel>=2;
-    timeLeft=timerOn?Math.max(30,99-(effLevel-2)*4):0;
+    /* Smooth time: seconds per pair shrink gradually (8.5s at level 2
+       down to 4.5s), total follows the pair count. Daily 9 pairs: 77s. */
+    var secPerPair=Math.max(4.5,9-(effLevel-1)*0.5);
+    timeLeft=timerOn?Math.round((pairs||9)*secPerPair):0;
   }
   function startTimer(){
     if(!timerOn||timerRunning||wonGame)return;
@@ -3858,6 +4131,26 @@ var MemoryGame=(function(){
     el.textContent=timerOn?tx("secTxt",timeLeft):"∞";
     el.style.color=(timerOn&&timeLeft<=10)?"var(--coral)":"";
   }
+  function stopPreview(){if(previewId){clearInterval(previewId);previewId=null;}previewing=false;}
+  function startPreview(){
+    stopPreview();
+    if(wonGame||matched>0||moves>0)return;
+    if(!$("view-memory").classList.contains("active"))return;
+    /* Memorise phase: all cards face up briefly, longer with more
+       pairs, then they flip down and the clock may start. */
+    previewing=true;lock=true;
+    var left=Math.min(7,3+Math.ceil(pairs/4));
+    setMsg(tx("memPreviewMsg",left),"good");render();
+    previewId=setInterval(function(){
+      left--;
+      if(left<=0){
+        stopPreview();lock=false;setMsg("","");render();
+        if(timerOn)startTimer();
+        return;
+      }
+      setMsg(tx("memPreviewMsg",left),"good");
+    },1000);
+  }
   function restartRound(){
     if(!initialDeck)return;
     roundGen++; /* discard any pending card flip from the old round */
@@ -3866,14 +4159,12 @@ var MemoryGame=(function(){
     firstIdx=-1;matched=0;moves=0;score=0;streak=0;history=[];lock=false;wonGame=false;hintsFree=3;peekPair=null;usedHint=false;usedUndo=false;
     setupTimer();
     setMsg(tx("memRestartMsg"),"");render();
-    /* Same rule as the sort time mode: after "Zeit um!" the countdown
-       restarts immediately, not only on the first card flip. */
-    startTimer();
+    startPreview();
   }
   function gen(){
     rng=daily?mulberry32(dailySeed("memory")):Math.random;
     var cf=cfg();pairs=cf.pairs;cols=cf.cols;
-    par=Math.ceil(pairs*1.6);
+    par=Math.ceil(pairs*(1.9-Math.min(0.35,((daily?2:level)-1)*0.06)));
     setupTimer();
     deck=[];
     for(var i=0;i<pairs;i++){deck.push(i);deck.push(i);}
@@ -3887,7 +4178,7 @@ var MemoryGame=(function(){
     hintsFree=3;bestAtStart=bests.memory;endPending=false;
     pulseIn(boardEl);
     $("mem-mode").textContent=daily?tx("modeDaily"):tx("modeFree");
-    setMsg("","");render();
+    setMsg("","");render();startPreview();
   }
   function stars(){
     if(!wonGame)return 0;
@@ -3909,12 +4200,14 @@ var MemoryGame=(function(){
     if(score>bests.memory&&wonGame)bests.memory=score;
     $("mem-best").textContent=bests.memory.toLocaleString(loc());
     boardEl.style.gridTemplateColumns="repeat("+cols+",1fr)";
+    boardEl.style.setProperty("--mem-cols",cols);
+    boardEl.style.setProperty("--mem-rows",Math.ceil(deck.length/cols));
     boardEl.innerHTML="";
     deck.forEach(function(pid,i){
       var b=document.createElement("button");
       var st=states[i];
-      b.className="mem-card"+(st===1?" open":"")+(st===2?" open matched":"")+((peekPair&&(peekPair[0]===i||peekPair[1]===i))?" peek":"");
-      b.style.background=st!==0?MEM_COLORS[pid%MEM_COLORS.length]:"";
+      b.className="mem-card"+(st===1?" open":"")+(st===2?" open matched":"")+((previewing||(peekPair&&(peekPair[0]===i||peekPair[1]===i)))?" peek":"");
+      b.style.background=(st!==0||previewing)?MEM_COLORS[pid%MEM_COLORS.length]:"";
       b.setAttribute("aria-label",st===0?tx("hiddenCard"):tx("cardLabelW",SYMBOLS[pid]));
       var s=document.createElement("span");s.textContent=SYMBOLS[pid];
       b.appendChild(s);
@@ -3946,7 +4239,7 @@ var MemoryGame=(function(){
     }
   }
   function flip(i){
-    if(lock||wonGame||states[i]!==0)return;
+    if(lock||previewing||wonGame||states[i]!==0)return;
     startTimer();
     if(firstIdx===-1){
       snapshot();
@@ -4049,10 +4342,11 @@ var MemoryGame=(function(){
     savedMemLevel=level;
     $("mem-mode").textContent=daily?tx("modeDaily"):tx("modeFree");
     setMsg("","");render();
+    if(moves===0&&matched===0&&!wonGame)startPreview();
   }
   if(savedGames&&savedGames.memory&&savedGames.memory.deck)restore(savedGames.memory);else reset(false);
   return {startDaily:function(){reset(true);},redraw:function(){render();},newGame:function(){level=1;savedMemLevel=1;persistProgress();reset(false);},serialize:serialize,pauseTimer:function(){stopTimer();},
-    resumeTimer:function(){if(timerOn&&!wonGame&&timeLeft>0&&(moves>0||matched>0||firstIdx>=0))startTimer();},
+    resumeTimer:function(){if(timerOn&&!wonGame&&timeLeft>0&&(moves>0||matched>0||firstIdx>=0))startTimer();},enterPreview:function(){if(moves===0&&matched===0&&!wonGame&&!previewing)startPreview();},
     isDaily:function(){return !!daily;},
     showEndIfPending:function(){if(endPending){endPending=false;showWinOverlay();}},
     enterFree:function(){reset(false);}};
@@ -4123,6 +4417,8 @@ var MemoryGame=(function(){
   /* Direktlink zu einem Spiel, z. B. #sort */
   var h=(location.hash||"").replace("#","");
   if(["block","sort","arrow","memory"].indexOf(h)>=0&&langChosen)showView(h);
+  /* Vorschau-Direktlink ?kind=moves&level=10 oeffnet Sortieren direkt */
+  try{if(new URLSearchParams(location.search).get("kind"))showView("sort");}catch(e){}
 })();
 </script>
 
@@ -4214,6 +4510,14 @@ html[data-theme="nacht"]{--sky-a:#0a1224;--sky-b:#101d38;--sky-c:#16294d;--sky-d
 #pwa-install-help{flex-basis:100%;font-size:13px;line-height:1.35;font-weight:600;display:none}
 #pwa-install.expanded{flex-wrap:wrap;width:min(94vw,430px)}#pwa-install-text{flex:1}
 @media (max-width:380px){#pwa-install{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:8px;padding:7px 7px 7px 12px;gap:7px}#pwa-install-text{flex:1;min-width:0;line-height:1.25;font-size:12.5px}#pwa-install button{padding:8px 11px;font-size:13.5px;white-space:nowrap}[dir="rtl"] #pwa-install{padding:7px 12px 7px 7px}}
+@media (max-height:920px){
+  .logo-zone{margin-top:0}
+  .start-stage{min-height:92px}
+  .start-stage .tube-art{height:100px;width:38px}.start-stage .tube-art i{width:22px;height:22px}
+  .level-card{min-height:82px}
+  .play-big{min-height:56px;margin-top:10px}
+  .mini-games{margin-top:9px}
+}
 </style>
 <div id="pwa-install" role="dialog" aria-label="App installieren">
 <span id="pwa-install-text">Als App installieren?</span>
